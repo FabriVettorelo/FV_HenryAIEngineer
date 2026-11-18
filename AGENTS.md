@@ -1,8 +1,15 @@
-# Instrucciones para trabajar en M1
+# Instrucciones para trabajar en el proyecto (M1, M2…)
 
 ## Contexto y objetivo
 
-Proyecto Integrador del Módulo 1 de AI Engineering de Henry: automatizar el primer nivel de soporte de Nubbix mediante una CLI que clasifica consultas, propone respuestas y sugiere acciones para un agente humano. Consultar `README.md` para el resumen y los enlaces a la consigna.
+Proyecto Integrador de AI Engineering de Henry, que crece por módulos sobre la misma base (Nubbix, soporte al cliente). **M1** (entregado, tag `m1-entrega`): CLI que clasifica consultas, propone respuestas y sugiere acciones para un agente humano. **M2** (en curso): embeddings y búsqueda por coseno sobre políticas de la empresa en una base de datos. M3 y M4 vendrán después.
+
+## Organización de la documentación
+
+- `README.md` (raíz) es solo el índice: tabla de módulos, instalación, `.env` y tests comunes.
+- Cada módulo tiene `docs/Mx/README.md` (uso y decisiones) y `docs/Mx/RESULTADOS.md` (evidencia medida). Los enlaces a la consigna de cada módulo van en su README.
+- Al terminar un módulo se marca con un tag (`mx-entrega`). No reescribir la documentación de un módulo entregado salvo para corregir errores.
+- El código nuevo vive en su propio espacio (por ejemplo `src/rag/`) y no debe romper los tests de módulos anteriores: sirven como red de seguridad.
 
 ## Forma de colaborar
 
@@ -13,7 +20,7 @@ Proyecto Integrador del Módulo 1 de AI Engineering de Henry: automatizar el pri
 - Distinguir requisitos oficiales, recomendaciones y decisiones locales. No inventar resultados, implementaciones ni exigencias de la consigna.
 - Mantener el README sincronizado con el comportamiento real. Documentar el uso de IA, los prompts de asistencia relevantes y su influencia en las decisiones.
 
-## Contrato y requisitos que se deben preservar
+## Contrato y requisitos de M1 que se deben preservar
 
 - CLI en `src/main.py` o equivalente; salida JSON validada con `answer`, `confidence`, `category`, `actions`.
 - `category` admite únicamente `billing`, `technical`, `account`, `other`; `actions` es una lista de sugerencias para una persona, no acciones ejecutadas.
@@ -42,11 +49,17 @@ Proyecto Integrador del Módulo 1 de AI Engineering de Henry: automatizar el pri
 4. Verificar casos válidos, ambiguos, maliciosos, errores de API y agotamiento de reintentos según lo implementado.
 5. Antes de entregar, ejecutar CLI y evals realmente, verificar una línea de métricas y comprobar instalación limpia. Informar límites o comprobaciones pendientes.
 
-Los comandos de la CLI y de los evals están definidos (ver `README.md`). Antes de documentar un comando nuevo o cambiado, verificarlo contra la implementación. No consumir APIs pagas para una verificación sin que el usuario haya autorizado ese uso; los tests (`pytest`) no llaman a ninguna API.
+Los comandos de la CLI y de los evals están definidos (ver `docs/M1/README.md`). Antes de documentar un comando nuevo o cambiado, verificarlo contra la implementación. No consumir APIs pagas para una verificación sin que el usuario haya autorizado ese uso; los tests (`pytest`) no llaman a ninguna API.
 
 ## Estado actual del proyecto
 
-Al 06/11/2026 el proyecto está implementado y documentado:
+### M2 (en curso)
+
+Alcance a confirmar con la consigna: embeddings, búsqueda por similitud coseno y políticas de la empresa guardadas en una base de datos. Sin implementar todavía.
+
+### M1 (entregado, 06/11/2026)
+
+Implementado y documentado:
 
 - **CLI** en `src/main.py`: OpenAI como proveedor principal (`gpt-4o-mini`) y Gemini como fallback (`gemini-3.5-flash-lite`); `--provider` fija uno sin fallback. Salida validada con Pydantic (`src/schemas.py`), reintentos acotados y manejo explícito de 429/5xx. Anthropic no se usa.
 - **Prompts** en `prompts/`: `system-prompt-v1.yaml` (zero-shot, el elegido) y `system-prompt-v2.yaml` (few-shot, comparado y descartado). El ticket viaja separado de las instrucciones, entre `<consulta_del_cliente>`.
@@ -54,5 +67,5 @@ Al 06/11/2026 el proyecto está implementado y documentado:
 - **Métricas** en `src/metrics.py` → `data/metrics.jsonl` (una línea por llamada al modelo). **Logging** estructurado sin PII en `src/logger.py` (`--verbose`; el contenido del ticket solo con `--log-contenido`, redactado).
 - **Evals** en `evals/`: `dataset.jsonl` (52 casos, splits `dev` y `holdout`), `adversarial.jsonl` (12 ataques) y `runner.py`.
 - **Tests** en `tests/` (pytest, sin API); los 2 de integración, que sí llaman a las APIs, se excluyen por defecto (`pytest -m integration`).
-- **Documentación**: `README.md` describe instalación, comandos, resultados medidos, decisiones y limitaciones. `docs/RESULTADOS.md` guarda la evidencia detallada (comparaciones, adversarial, limitaciones). Mantener ambos sincronizados con cualquier cambio.
+- **Documentación**: `docs/M1/README.md` describe comandos, resultados medidos, decisiones y limitaciones. `docs/M1/RESULTADOS.md` guarda la evidencia detallada (comparaciones, adversarial, limitaciones). El `README.md` raíz es el índice con la instalación común. Mantenerlos sincronizados con cualquier cambio.
 - Hecho como extra credit: comparativa de modelos (OpenAI contra Gemini).

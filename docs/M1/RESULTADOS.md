@@ -1,6 +1,6 @@
 # Resultados y análisis
 
-Evidencia detrás de las decisiones del [README](../README.md): comparación de prompts, resultado final, comparativa de modelos, suite adversarial y limitaciones. Todos los números salen de corridas reales del runner (`python -m evals.runner`), con `gpt-4o-mini` salvo que se indique otro modelo.
+Evidencia detrás de las decisiones del [README de M1](README.md): comparación de prompts, resultado final, comparativa de modelos, suite adversarial y limitaciones. Todos los números salen de corridas reales del runner (`python -m evals.runner`), con `gpt-4o-mini` salvo que se indique otro modelo.
 
 ## 1. Técnica de prompting: zero-shot (v1)
 
