@@ -2,7 +2,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from src.schemas import LLMResponse
+from common.schemas import LLMResponse
 
 METRICS_PATH = Path(__file__).resolve().parent.parent / "data" / "metrics.jsonl"
 

@@ -3,11 +3,11 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from src.errors import ConsultaInvalidaError
-from src.guardrails import MAX_TICKET_CHARS, check_input
-from src.main import PROMPT_PATH, parse_result
-from src.schemas import TicketResult
-from tests.conftest import OK_JSON
+from m1_triage.errors import ConsultaInvalidaError
+from m1_triage.guardrails import MAX_TICKET_CHARS, check_input
+from m1_triage.main import PROMPT_PATH, parse_result
+from m1_triage.schemas import TicketResult
+from m1_triage.tests.conftest import OK_JSON
 
 CATEGORIAS = ["billing", "technical", "account", "other"]
 

@@ -7,9 +7,9 @@ import os
 
 import pytest
 
-from src import main as m
-from src.metrics import estimate_cost
-from src.schemas import LLMResponse
+from m1_triage import main as m
+from common.metrics import estimate_cost
+from common.schemas import LLMResponse
 
 pytestmark = pytest.mark.integration
 

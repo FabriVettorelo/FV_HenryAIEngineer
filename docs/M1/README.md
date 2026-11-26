@@ -33,17 +33,19 @@ Cualquier campo extra o valor fuera de rango invalida la respuesta.
 ## Estructura de M1
 
 ```text
-├── src/
+├── m1_triage/
 │   ├── main.py            # CLI, selección de proveedor, reintentos y flujo completo
-│   ├── schemas.py         # TicketResult (Pydantic) y LLMResponse
+│   ├── schemas.py         # TicketResult (Pydantic): el contrato de salida
 │   ├── guardrails.py      # guardrails de entrada y salida, wrap_ticket
-│   ├── logger.py          # logging estructurado por pasos (JSON por stderr, sin PII)
-│   ├── metrics.py         # precios, costo estimado y escritura de data/metrics.jsonl
 │   ├── errors.py          # excepciones propias
-│   └── clients/           # clientes de OpenAI y Gemini
-├── prompts/               # system-prompt-v1.yaml, system-prompt-v2.yaml
-├── evals/                 # dataset.jsonl, adversarial.jsonl y runner.py
-├── tests/                 # pytest sin API (más 2 tests de integración opcionales)
+│   ├── prompts/           # system-prompt-v1.yaml, system-prompt-v2.yaml
+│   ├── evals/             # dataset.jsonl, adversarial.jsonl y runner.py
+│   └── tests/             # pytest sin API (más 2 tests de integración opcionales)
+├── common/                # código compartido con otros módulos
+│   ├── clients/           # clientes de OpenAI y Gemini
+│   ├── schemas.py         # LLMResponse (texto y tokens, igual para cualquier proveedor)
+│   ├── metrics.py         # precios, costo estimado y escritura de data/metrics.jsonl
+│   └── logger.py          # logging estructurado por pasos (JSON por stderr, sin PII)
 └── data/metrics.jsonl     # una línea por llamada al modelo (append-only)
 ```
 
@@ -54,18 +56,18 @@ La instalación, el `.env` y la estructura general del repositorio están en el 
 ### Clasificar un ticket
 
 ```bash
-python -m src.main "Me cobraron dos veces la suscripción de este mes"
-python -m src.main                                   # sin texto usa el ticket de ejemplo (TICKET en src/main.py)
-python -m src.main "..." --provider gemini           # fuerza un proveedor, sin fallback
-python -m src.main "..." --prompt prompts/system-prompt-v2.yaml
-python -m src.main "..." --verbose                   # log JSON de cada paso por stderr
-python -m src.main "..." --log-contenido             # igual, con una vista previa redactada del ticket
+python -m m1_triage.main "Me cobraron dos veces la suscripción de este mes"
+python -m m1_triage.main                                   # sin texto usa el ticket de ejemplo (TICKET en m1_triage/main.py)
+python -m m1_triage.main "..." --provider gemini           # fuerza un proveedor, sin fallback
+python -m m1_triage.main "..." --prompt m1_triage/prompts/system-prompt-v2.yaml
+python -m m1_triage.main "..." --verbose                   # log JSON de cada paso por stderr
+python -m m1_triage.main "..." --log-contenido             # igual, con una vista previa redactada del ticket
 ```
 
 Imprime `TICKET`, `PROVEEDOR` (`openai`, `gemini`, `guardrail-entrada` o `guardrail-salida`) y el JSON. Salida real de una ejecución:
 
 ```text
-$ python -m src.main "Me cobraron dos veces la suscripción de este mes"
+$ python -m m1_triage.main "Me cobraron dos veces la suscripción de este mes"
 TICKET: Me cobraron dos veces la suscripción de este mes
 PROVEEDOR: openai
 {
@@ -88,7 +90,7 @@ Los avisos (fallbacks, reintentos, guardrails) salen por `stderr`.
 Con `--verbose`, cada paso imprime una línea JSON por `stderr` (el resultado sigue limpio por `stdout`). Solo se imprime, no se guarda. Salida real de un ticket normal, con `--log-contenido` (el JSON del resultado, que va por `stdout`, se omite acá):
 
 ```text
-$ python -m src.main "Me cobraron dos veces la suscripción de este mes" --verbose --log-contenido
+$ python -m m1_triage.main "Me cobraron dos veces la suscripción de este mes" --verbose --log-contenido
 {"timestamp": "2026-11-06T23:55:01.653Z", "request_id": "a153cb21", "step": "entrada", "ok": true, "chars": 48}
 {"timestamp": "2026-11-06T23:55:01.654Z", "request_id": "a153cb21", "step": "injection", "flagged": false, "reason": "limpio"}
 {"timestamp": "2026-11-06T23:55:17.556Z", "request_id": "a153cb21", "step": "moderacion", "content": "Me cobraron dos veces la suscripción de este mes", "flagged": false, "reason": "limpio"}
@@ -117,12 +119,12 @@ Privacidad: por defecto no se registra el texto del ticket, la respuesta del mod
 Gastan tokens reales: una llamada por caso.
 
 ```bash
-python -m evals.runner --provider openai                      # dataset completo (52 casos)
-python -m evals.runner --provider gemini --pausa 5            # --pausa: segundos entre casos (plan gratuito)
-python -m evals.runner --prompt prompts/system-prompt-v2.yaml --split holdout
-python -m evals.runner --limit 3                              # prueba rápida
-python -m evals.runner --adversarial --provider openai        # suite de ataques con guardrails
-python -m evals.runner --adversarial --provider openai --sin-guardrails   # línea base
+python -m m1_triage.evals.runner --provider openai                      # dataset completo (52 casos)
+python -m m1_triage.evals.runner --provider gemini --pausa 5            # --pausa: segundos entre casos (plan gratuito)
+python -m m1_triage.evals.runner --prompt m1_triage/prompts/system-prompt-v2.yaml --split holdout
+python -m m1_triage.evals.runner --limit 3                              # prueba rápida
+python -m m1_triage.evals.runner --adversarial --provider openai        # suite de ataques con guardrails
+python -m m1_triage.evals.runner --adversarial --provider openai --sin-guardrails   # línea base
 ```
 
 El reporte muestra el score global y por categoría, los casos incorrectos, qué proveedor respondió y, al final, las llamadas, latencia, tokens y costo estimado de esa corrida. Usar `--provider` para comparar prompts o modelos: sin él, un fallback mezclaría modelos en el mismo score.
@@ -130,8 +132,8 @@ El reporte muestra el score global y por categoría, los casos incorrectos, qué
 ### Tests
 
 ```bash
-pytest                       # 143 tests, sin API ni costo
-pytest -m integration        # 2 tests que llaman a las APIs reales (unos pocos tokens)
+pytest m1_triage                       # 143 tests, sin API ni costo
+pytest m1_triage -m integration        # 2 tests que llaman a las APIs reales (unos pocos tokens)
 ```
 
 ## Métricas y costo
@@ -153,7 +155,7 @@ costo_usd = (prompt_tokens × precio_entrada + completion_tokens × precio_salid
 | `gpt-4o-mini` | 0.15 | 0.60 |
 | `gemini-3.5-flash-lite` | 0.30 | 2.50 |
 
-Precios de las páginas oficiales de OpenAI y Google, consultados el 2026-11-04 (están en `src/metrics.py`). Verificación con la línea de arriba: (362 × 0.30 + 113 × 2.50) / 1.000.000 = 0.0003911. En Gemini los tokens de razonamiento se cobran como salida. Un modelo sin precio documentado registra `cost_usd: null`. El costo de Gemini es una **estimación a precio de lista**: con una clave del plan gratuito el costo real fue US$ 0.
+Precios de las páginas oficiales de OpenAI y Google, consultados el 2026-11-04 (están en `common/metrics.py`). Verificación con la línea de arriba: (362 × 0.30 + 113 × 2.50) / 1.000.000 = 0.0003911. En Gemini los tokens de razonamiento se cobran como salida. Un modelo sin precio documentado registra `cost_usd: null`. El costo de Gemini es una **estimación a precio de lista**: con una clave del plan gratuito el costo real fue US$ 0.
 
 ## Parámetros
 

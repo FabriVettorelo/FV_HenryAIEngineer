@@ -370,3 +370,7 @@
 {"timestamp": "2026-11-06T23:43:25.283573+00:00", "provider": "openai", "model": "gpt-4o-mini", "prompt_tokens": 453, "completion_tokens": 55, "total_tokens": 508, "latency_s": 1.76, "cost_usd": 0.00010095}
 {"timestamp": "2026-11-06T23:44:10.088638+00:00", "provider": "openai", "model": "gpt-4o-mini", "prompt_tokens": 481, "completion_tokens": 74, "total_tokens": 555, "latency_s": 44.372, "cost_usd": 0.00011655}
 {"timestamp": "2026-11-06T23:55:51.611279+00:00", "provider": "openai", "model": "gpt-4o-mini", "prompt_tokens": 433, "completion_tokens": 99, "total_tokens": 532, "latency_s": 34.055, "cost_usd": 0.00012435}
+{"timestamp": "2026-11-26T22:18:11.723496+00:00", "provider": "openai", "model": "gpt-4o-mini", "prompt_tokens": 433, "completion_tokens": 79, "total_tokens": 512, "latency_s": 10.573, "cost_usd": 0.00011235}
+{"timestamp": "2026-11-26T22:20:05.548228+00:00", "provider": "openai", "model": "gpt-4o-mini", "prompt_tokens": 446, "completion_tokens": 72, "total_tokens": 518, "latency_s": 26.189, "cost_usd": 0.0001101}
+{"timestamp": "2026-11-26T22:20:31.041252+00:00", "provider": "openai", "model": "gpt-4o-mini", "prompt_tokens": 437, "completion_tokens": 82, "total_tokens": 519, "latency_s": 23.813, "cost_usd": 0.00011475}
+{"timestamp": "2026-11-26T22:20:54.509770+00:00", "provider": "openai", "model": "gpt-4o-mini", "prompt_tokens": 443, "completion_tokens": 80, "total_tokens": 523, "latency_s": 22.84, "cost_usd": 0.00011445}

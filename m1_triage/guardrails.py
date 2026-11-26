@@ -4,10 +4,10 @@ import unicodedata
 
 from openai import OpenAIError
 
-from src.clients.openai_client import create_openai_client
-from src.errors import ConsultaInvalidaError
-from src.logger import log_event
-from src.schemas import TicketResult
+from common.clients.openai_client import create_openai_client
+from m1_triage.errors import ConsultaInvalidaError
+from common.logger import log_event
+from m1_triage.schemas import TicketResult
 
 MAX_TICKET_CHARS = 2000  # un ticket real es corto; un texto enorme es abuso o error y cuesta tokens
 MODERATION_MODEL = "omni-moderation-latest"

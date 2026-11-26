@@ -7,7 +7,7 @@ Proyecto que crece por módulos sobre una misma base: un asistente de soporte pa
 | Módulo | Qué agrega | Documentación | Estado |
 | --- | --- | --- | --- |
 | **M1** | Triage de tickets con LLMs: clasificación, respuesta propuesta, validación con Pydantic, fallback OpenAI → Gemini, evals, guardrails y métricas | [docs/M1/](docs/M1/README.md) · [Resultados](docs/M1/RESULTADOS.md) | Entregado (tag `m1-entrega`) |
-| **M2** | Embeddings y búsqueda por similitud coseno sobre políticas de la empresa guardadas en una base de datos | `docs/M2/` | En curso |
+| **M2** | Embeddings y búsqueda por similitud coseno sobre políticas de la empresa guardadas en una base de datos | [Consigna y checklist](docs/M2/CONSIGNA.md) | En curso |
 | M3 | Por definir | | Pendiente |
 | M4 | Por definir | | Pendiente |
 
@@ -16,11 +16,10 @@ Cada módulo tiene su carpeta en `docs/` con un `README.md` (qué hace, cómo se
 ## Estructura del repositorio
 
 ```text
-├── src/                   # código (M1: CLI de triage; los módulos nuevos suman sus propios paquetes)
-├── prompts/               # prompts versionados en YAML
-├── evals/                 # datasets y runners de evaluación
-├── tests/                 # pytest sin API (más tests de integración opcionales)
-├── data/                  # datos generados y de entrada
+├── m1_triage/             # M1: CLI de triage de tickets (código, prompts, evals y tests juntos)
+├── m2_rag/                # M2: asistente RAG (se crea durante el módulo)
+├── common/                # código compartido entre módulos (clientes de LLM, métricas, logger)
+├── data/metrics.jsonl     # métricas de llamadas al modelo, compartidas (append-only)
 ├── docs/
 │   ├── M1/                # README.md y RESULTADOS.md de M1
 │   └── M2/ …              # uno por módulo
@@ -51,7 +50,8 @@ Completar `.env` con las claves reales (nunca se suben a Git):
 ## Tests
 
 ```bash
-pytest                       # sin API ni costo
+pytest                       # todos los módulos, sin API ni costo
+pytest m1_triage             # solo un módulo
 pytest -m integration        # llaman a las APIs reales (unos pocos tokens)
 ```
 

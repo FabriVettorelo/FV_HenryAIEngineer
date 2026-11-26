@@ -3,10 +3,10 @@ import openai
 import pytest
 from google.genai import errors as genai_errors
 
-from src import main as m
-from src.errors import ContratoInvalidoError, ProveedoresNoDisponiblesError
-from src.schemas import LLMResponse
-from tests.conftest import OK_JSON
+from m1_triage import main as m
+from m1_triage.errors import ContratoInvalidoError, ProveedoresNoDisponiblesError
+from common.schemas import LLMResponse
+from m1_triage.tests.conftest import OK_JSON
 
 
 def respuesta(texto: str) -> LLMResponse:
@@ -167,7 +167,7 @@ def test_gemini_reintenta_ante_429_y_5xx_y_se_recupera(monkeypatch, codigo):
 
 def test_la_espera_entre_reintentos_crece(monkeypatch):
     esperas = []
-    monkeypatch.setattr("src.main.time.sleep", esperas.append)
+    monkeypatch.setattr("m1_triage.main.time.sleep", esperas.append)
     llamar, _ = gemini_que_falla_y_luego_responde(2, error_gemini(429))
     monkeypatch.setattr(m, "classify_with_gemini", llamar)
     m.classify_ticket("sp", "hola", provider="gemini")

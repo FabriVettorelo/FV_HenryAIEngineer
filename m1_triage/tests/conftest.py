@@ -1,7 +1,8 @@
 """Fixtures compartidas. Los tests no llaman a ninguna API: simulan las funciones de los proveedores."""
 import pytest
 
-from src import guardrails, metrics
+from common import metrics
+from m1_triage import guardrails
 
 OK_JSON = '{"answer": "Hola", "confidence": 0.9, "category": "billing", "actions": ["Revisar el cobro"]}'
 
@@ -17,7 +18,7 @@ def metricas_temporales(tmp_path, monkeypatch):
 @pytest.fixture(autouse=True)
 def logging_apagado():
     """El logger guarda estado global: cada test arranca con él apagado y lo deja apagado."""
-    from src import logger
+    from common import logger
 
     logger.configure(enabled=False)
     yield
@@ -27,7 +28,7 @@ def logging_apagado():
 @pytest.fixture(autouse=True)
 def sin_esperas(monkeypatch):
     """Los reintentos con espera no deben hacer dormir a los tests."""
-    monkeypatch.setattr("src.main.time.sleep", lambda segundos: None)
+    monkeypatch.setattr("m1_triage.main.time.sleep", lambda segundos: None)
 
 
 @pytest.fixture(autouse=True)
@@ -37,5 +38,5 @@ def sin_moderacion_real(monkeypatch):
     def api_real_prohibida():
         raise RuntimeError("un test intentó llamar a la API real de OpenAI")
 
-    monkeypatch.setattr("src.main.moderate", lambda ticket: None)
+    monkeypatch.setattr("m1_triage.main.moderate", lambda ticket: None)
     monkeypatch.setattr(guardrails, "create_openai_client", api_real_prohibida)

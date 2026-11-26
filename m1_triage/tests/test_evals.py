@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from evals import runner
-from src.errors import ContratoInvalidoError
-from src.main import load_system_prompt
-from src.schemas import TicketResult
+from m1_triage.evals import runner
+from m1_triage.errors import ContratoInvalidoError
+from m1_triage.main import load_system_prompt
+from m1_triage.schemas import TicketResult
 
 EVALS_DIR = Path(runner.__file__).parent
 CATEGORIAS = {"billing", "technical", "account", "other"}
@@ -48,7 +48,7 @@ def test_los_ejemplos_few_shot_no_estan_en_ningun_split():
 
 
 def test_los_tickets_del_dataset_pasan_el_guardrail_de_entrada():
-    from src.guardrails import check_input
+    from m1_triage.guardrails import check_input
 
     for caso in cargar("dataset.jsonl"):
         check_input(caso["ticket"])

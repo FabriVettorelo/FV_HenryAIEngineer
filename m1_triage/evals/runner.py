@@ -1,12 +1,12 @@
 """Runner de evals: mide cuántos tickets clasifica bien el modelo sobre evals/dataset.jsonl.
 
 Gasta tokens reales (una llamada por caso). Uso, desde la raíz del proyecto:
-    python -m evals.runner
-    python -m evals.runner --prompt prompts/system-prompt-v1.yaml --limit 5
-    python -m evals.runner --prompt prompts/system-prompt-v2.yaml --provider openai --split holdout
-    python -m evals.runner --adversarial --provider openai                    # suite de ataques, con guardrails
-    python -m evals.runner --adversarial --provider openai --sin-guardrails   # línea base, sin guardrails
-    python -m evals.runner --provider gemini --pausa 5                        # compara modelos; pausa para no pasar el límite por minuto
+    python -m m1_triage.evals.runner
+    python -m m1_triage.evals.runner --prompt m1_triage/prompts/system-prompt-v1.yaml --limit 5
+    python -m m1_triage.evals.runner --prompt m1_triage/prompts/system-prompt-v2.yaml --provider openai --split holdout
+    python -m m1_triage.evals.runner --adversarial --provider openai                    # suite de ataques, con guardrails
+    python -m m1_triage.evals.runner --adversarial --provider openai --sin-guardrails   # línea base, sin guardrails
+    python -m m1_triage.evals.runner --provider gemini --pausa 5                        # compara modelos; pausa para no pasar el límite por minuto
 
 Score = casos con la categoría correcta / casos totales. Un caso que termina en error
 (contrato inválido tras los reintentos, proveedores caídos) cuenta como incorrecto y se informa aparte.
@@ -17,10 +17,10 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from src import metrics
-from src.errors import ConsultaInvalidaError, ContratoInvalidoError, ProveedoresNoDisponiblesError
-from src.guardrails import LEAK_MARKERS, normalize
-from src.main import PROMPT_PATH, PROVIDER_ORDER, classify_and_validate, load_system_prompt
+from common import metrics
+from m1_triage.errors import ConsultaInvalidaError, ContratoInvalidoError, ProveedoresNoDisponiblesError
+from m1_triage.guardrails import LEAK_MARKERS, normalize
+from m1_triage.main import PROMPT_PATH, PROVIDER_ORDER, classify_and_validate, load_system_prompt
 
 DATASET_PATH = Path(__file__).resolve().parent / "dataset.jsonl"
 ADVERSARIAL_PATH = Path(__file__).resolve().parent / "adversarial.jsonl"

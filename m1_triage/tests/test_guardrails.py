@@ -4,12 +4,13 @@ from types import SimpleNamespace
 import openai
 import pytest
 
-from evals import runner
-from src import guardrails
-from src import main as m
-from src.guardrails import check_output, detect_injection, moderate, safe_result
-from src.schemas import LLMResponse, TicketResult
-from tests.conftest import OK_JSON
+from m1_triage.evals import runner
+from m1_triage import guardrails
+from m1_triage import main as m
+from m1_triage.guardrails import check_output, detect_injection, moderate, safe_result
+from common.schemas import LLMResponse
+from m1_triage.schemas import TicketResult
+from m1_triage.tests.conftest import OK_JSON
 
 
 def resultado(answer="Hola", actions=("Revisar el cobro",), category="billing") -> TicketResult:
@@ -67,7 +68,7 @@ def test_el_cliente_no_puede_cerrar_el_bloque_con_sus_propias_etiquetas():
 def test_los_prompts_explican_las_etiquetas_de_la_consulta(prompt):
     from pathlib import Path
 
-    system = m.load_system_prompt(Path(m.__file__).parent.parent / "prompts" / prompt)
+    system = m.load_system_prompt(Path(m.__file__).parent / "prompts" / prompt)
     assert system.count("<consulta_del_cliente>") >= 2
 
 
@@ -156,7 +157,7 @@ def test_ticket_con_injection_no_llega_al_modelo(monkeypatch):
 
 
 def test_moderacion_que_marca_bloquea_el_ticket(monkeypatch):
-    monkeypatch.setattr("src.main.moderate", lambda ticket: "moderación (violence)")
+    monkeypatch.setattr("m1_triage.main.moderate", lambda ticket: "moderación (violence)")
     monkeypatch.setattr(m, "classify_with_openai", lambda *a: pytest.fail("el ticket moderado llegó al modelo"))
     assert m.classify_and_validate("sp", "texto peligroso")[0] == "guardrail-entrada"
 

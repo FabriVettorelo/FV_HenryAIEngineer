@@ -11,18 +11,19 @@ from google.genai import types
 from openai import InternalServerError, OpenAIError, RateLimitError
 from pydantic import ValidationError
 
-from src.clients.gemini_client import create_gemini_client
-from src.clients.openai_client import create_openai_client
-from src.errors import ConsultaInvalidaError, ContratoInvalidoError, ProveedoresNoDisponiblesError
-from src.guardrails import check_input, check_output, detect_injection, moderate, safe_result, wrap_ticket
-from src.logger import configure as configure_logging
-from src.logger import log_event, start_request
-from src.metrics import estimate_cost, log_request
-from src.schemas import LLMResponse, TicketResult
+from common.clients.gemini_client import create_gemini_client
+from common.clients.openai_client import create_openai_client
+from m1_triage.errors import ConsultaInvalidaError, ContratoInvalidoError, ProveedoresNoDisponiblesError
+from m1_triage.guardrails import check_input, check_output, detect_injection, moderate, safe_result, wrap_ticket
+from common.logger import configure as configure_logging
+from common.logger import log_event, start_request
+from common.metrics import estimate_cost, log_request
+from common.schemas import LLMResponse
+from m1_triage.schemas import TicketResult
 
 load_dotenv()  # carga las variables del .env en el entorno
 
-PROMPT_PATH = Path(__file__).resolve().parent.parent / "prompts" / "system-prompt-v1.yaml"
+PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "system-prompt-v1.yaml"
 
 MODEL = "gpt-4o-mini"
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")  # backup; configurable desde el .env

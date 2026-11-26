@@ -4,11 +4,11 @@ from datetime import datetime
 
 import pytest
 
-from src import logger
-from src import main as m
-from src.logger import log_event, redact, start_request
-from src.schemas import LLMResponse
-from tests.conftest import OK_JSON
+from common import logger
+from m1_triage import main as m
+from common.logger import log_event, redact, start_request
+from common.schemas import LLMResponse
+from m1_triage.tests.conftest import OK_JSON
 
 
 def eventos(capsys) -> list[dict]:
@@ -110,7 +110,7 @@ def test_un_ticket_bloqueado_registra_el_motivo(capsys):
 def test_la_moderacion_registra_flagged_y_reason(monkeypatch, capsys):
     from types import SimpleNamespace
 
-    from src import guardrails
+    from m1_triage import guardrails
 
     categorias = SimpleNamespace(model_dump=lambda: {"violence": True, "hate": False})
     resultado_api = SimpleNamespace(flagged=True, categories=categorias)
@@ -125,7 +125,7 @@ def test_la_moderacion_registra_flagged_y_reason(monkeypatch, capsys):
 def test_si_la_moderacion_falla_se_registra_el_error(monkeypatch, capsys):
     import openai
 
-    from src import guardrails
+    from m1_triage import guardrails
 
     def cliente_roto():
         raise openai.OpenAIError("sin permiso")
@@ -178,12 +178,12 @@ def test_cli_verbose_imprime_logs_por_stderr_y_el_json_sigue_limpio_en_stdout(mo
 def test_cli_log_contenido_implica_verbose_y_agrega_la_vista_previa(monkeypatch, capsys):
     from types import SimpleNamespace
 
-    from src import guardrails
+    from m1_triage import guardrails
 
     limpio = SimpleNamespace(flagged=False, categories=SimpleNamespace(model_dump=lambda: {}))
     cliente = SimpleNamespace(moderations=SimpleNamespace(create=lambda **kw: SimpleNamespace(results=[limpio])))
     monkeypatch.setattr(guardrails, "create_openai_client", lambda: cliente)
-    monkeypatch.setattr("src.main.moderate", guardrails.moderate)  # usa la moderación (simulada) en vez de la anulada por el conftest
+    monkeypatch.setattr("m1_triage.main.moderate", guardrails.moderate)  # usa la moderación (simulada) en vez de la anulada por el conftest
     monkeypatch.setattr(m, "classify_with_openai", lambda *a: respuesta(OK_JSON))
     assert m.main(["escribime a ana@correo.com", "--log-contenido"]) == 0
     moderacion = next(e for e in eventos(capsys) if e["step"] == "moderacion")

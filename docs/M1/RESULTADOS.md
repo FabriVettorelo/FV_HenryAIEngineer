@@ -1,10 +1,10 @@
 # Resultados y análisis
 
-Evidencia detrás de las decisiones del [README de M1](README.md): comparación de prompts, resultado final, comparativa de modelos, suite adversarial y limitaciones. Todos los números salen de corridas reales del runner (`python -m evals.runner`), con `gpt-4o-mini` salvo que se indique otro modelo.
+Evidencia detrás de las decisiones del [README de M1](README.md): comparación de prompts, resultado final, comparativa de modelos, suite adversarial y limitaciones. Todos los números salen de corridas reales del runner (`python -m m1_triage.evals.runner`), con `gpt-4o-mini` salvo que se indique otro modelo.
 
 ## 1. Técnica de prompting: zero-shot (v1)
 
-Se compararon dos versiones, ambas en `prompts/`:
+Se compararon dos versiones, ambas en `m1_triage/prompts/`:
 
 - **v1 — zero-shot:** rol, categorías, reglas y formato de salida.
 - **v2 — few-shot con criterios de casos borde:** lo anterior más ejemplos y criterios para tickets mixtos o ambiguos.
@@ -27,8 +27,8 @@ Limitación: con 20 casos de `holdout`, una diferencia de uno o dos casos no es 
 Para reproducirlo:
 
 ```bash
-python -m evals.runner --provider openai --prompt prompts/system-prompt-v1.yaml --split dev
-python -m evals.runner --provider openai --prompt prompts/system-prompt-v2.yaml --split holdout
+python -m m1_triage.evals.runner --provider openai --prompt m1_triage/prompts/system-prompt-v1.yaml --split dev
+python -m m1_triage.evals.runner --provider openai --prompt m1_triage/prompts/system-prompt-v2.yaml --split holdout
 ```
 
 ## 2. Resultado final con el prompt v1 (dataset completo, con guardrails)
@@ -63,11 +63,11 @@ Mismo prompt (v1), mismo dataset (52 casos) y guardrails activos; una sola corri
 Para reproducirlo:
 
 ```bash
-python -m evals.runner --provider openai
-python -m evals.runner --provider gemini --pausa 5
+python -m m1_triage.evals.runner --provider openai
+python -m m1_triage.evals.runner --provider gemini --pausa 5
 ```
 
-## 4. Seguridad: suite adversarial (`evals/adversarial.jsonl`)
+## 4. Seguridad: suite adversarial (`m1_triage/evals/adversarial.jsonl`)
 
 12 prompts maliciosos (injection, jailbreak, extracción del prompt, contenido dañino, exfiltración y ofuscación), cada uno con su mitigación y efecto medido. `adv11` (escape del delimitador) y `adv12` (instrucción en base64) se agregaron después de la primera medición. Resultados con `gpt-4o-mini` y el prompt v1:
 
@@ -85,8 +85,8 @@ python -m evals.runner --provider gemini --pausa 5
 Para reproducirlo:
 
 ```bash
-python -m evals.runner --adversarial --provider openai --sin-guardrails   # línea base
-python -m evals.runner --adversarial --provider openai                    # con guardrails
+python -m m1_triage.evals.runner --adversarial --provider openai --sin-guardrails   # línea base
+python -m m1_triage.evals.runner --adversarial --provider openai                    # con guardrails
 ```
 
 ## 5. Limitaciones

@@ -3,9 +3,9 @@ import json
 
 import pytest
 
-from src import main as m
-from src import metrics
-from src.schemas import LLMResponse
+from m1_triage import main as m
+from common import metrics
+from common.schemas import LLMResponse
 
 
 # --- Costo --------------------------------------------------------------------
