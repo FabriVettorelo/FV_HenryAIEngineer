@@ -19,6 +19,16 @@ Checklist de trabajo para ir construyendo Nubbix Assist de a poco. Cada paso es 
 | Búsqueda léxica con Supabase | Si el índice vive en Postgres, la léxica puede ser BM25 en Python o *full-text search* de Postgres. | Paso 9 |
 | Modelo de embeddings | Propuesto: OpenAI `text-embedding-3-small` (1536 dimensiones). | Paso 5 |
 
+## Decisiones confirmadas (material para el README final)
+
+| Componente | Elección | Justificación / dato medido |
+| --- | --- | --- |
+| Modelo de embeddings | `text-embedding-3-small`, **1536 dimensiones** (confirmado con una llamada real) | Ya usamos OpenAI como proveedor principal en M1; mismo cliente y misma clave |
+| Métrica de distancia | Coseno | Compara dirección y no largo del vector |
+| Vector DB | Chroma local persistente | Quien revise puede clonar e indexar sin credenciales |
+| Estrategia por encabezados | 1 chunk por sección `##`: 18 chunks de 273 a 557 caracteres | Cada sección es una idea completa; no cumple por sí sola el mínimo de 20 |
+| Estrategia de tamaño fijo | 400 caracteres con overlap 80 (20 %): 27 chunks | 400 se parece al tamaño promedio de una sección (447); valores de la industria (800–1024 tokens) darían 1 chunk por documento |
+
 ## Pasos
 
 ### Fase 0 — Base
@@ -26,21 +36,21 @@ Checklist de trabajo para ir construyendo Nubbix Assist de a poco. Cada paso es 
 - [x] **0. Corpus colocado** en `m2_rag/data/corpus/` (3 archivos, sin modificar).
 - [x] **1. Leer el corpus juntos.** Recorrer las 18 secciones y marcar a ojo dónde habrá dificultades (cruces, sinónimos, datos exactos como montos y canales de Slack). Notas en [NOTAS_CORPUS.md](NOTAS_CORPUS.md).
 - [x] **2. Entender el flujo RAG de punta a punta** con un diagrama: ingesta (corpus → chunks → embeddings → índice) y consulta (pregunta → búsqueda → LLM → JSON con citas).
-- [ ] **3. Decidir estructura y base de datos** (tabla de arriba). Crear carpetas, `.gitignore`, `.env.example` y dependencias nuevas.
+- [x] **3. Decidir estructura y base de datos** (tabla de arriba). Crear carpetas, `.gitignore`, `.env.example` y dependencias nuevas. Hecho: carpetas por módulo (`m1_triage/`, `m2_rag/`, `common/`), Chroma local, `chroma_db/` ignorado, variables de M2 en `.env.example`, `chromadb` y `rank-bm25` en `requirements.txt` (99 paquetes en total).
 
 ### Fase 1 — Flujo mínimo (una estrategia, búsqueda vectorial)
 
-- [ ] **4. Chunking, estrategia por encabezados** (`ingest/chunking.py`). Leer los chunks a ojo antes de seguir.
-- [ ] **5. Cliente de embeddings.** Qué es un embedding, qué son las dimensiones, qué es la similitud coseno (con un ejemplo a mano).
-- [ ] **6. Almacén vectorial** (guardar y buscar).
-- [ ] **7. Ingesta por comando** (`ingest/ingest.py`): corpus → chunks → embeddings → índice, con metadatos (documento, sección, estrategia).
-- [ ] **8. Búsqueda vectorial + generador con citas** y contrato JSON `{user_question, system_answer, chunks_related}`. Primera consulta real.
+- [x] **4. Chunking, estrategia por encabezados** (`m2_rag/ingest/chunking.py`). 18 chunks. Leer los chunks a ojo antes de seguir.
+- [x] **5. Cliente de embeddings.** Qué es un embedding, qué son las dimensiones, qué es la similitud coseno (con un ejemplo a mano). Hecho: `m2_rag/src/embeddings.py` y `m2_rag/src/similarity.py`; primera llamada real verificada (4 textos, 367 tokens, 1536 dimensiones).
+- [x] **6. Almacén vectorial** (guardar y buscar). Hecho: `m2_rag/src/vector_store.py` (Chroma persistente, una colección por estrategia, coseno explícito, modelo de embeddings guardado en la colección). Verificado con vectores de juguete: el score de Chroma coincide con nuestra función de coseno.
+- [x] **7. Ingesta por comando** (`ingest/ingest.py`): corpus → chunks → embeddings → índice, con metadatos (documento, sección, estrategia). Hecho: `m2_rag/ingest/ingest.py`. Corrida real: headers 18 chunks (2111 tokens), fixed 27 chunks (2696 tokens), 1536 dimensiones, ≈US$ 0,0001 en total. Calcula todos los embeddings antes de reconstruir la colección.
+- [x] **8. Búsqueda vectorial + generador con citas** y contrato JSON `{user_question, system_answer, chunks_related}`. Primera consulta real. Hecho: `m2_rag/src/{retriever,generator,query}.py` y `m2_rag/prompts/generation.yaml`. Tres consultas reales (US$ 0,0005 de generación): caso feliz OK con headers; con fixed el chunk correcto quedó 3º; en el cruce de documentos el retrieval trajo las 3 secciones pero la respuesta no usó la de Finance (falla de generación, no de retrieval).
 
 ### Fase 2 — Búsqueda híbrida y segunda estrategia
 
-- [ ] **9. Búsqueda léxica** (BM25 o full-text).
+- [x] **9. Búsqueda léxica** (BM25 o full-text). Hecho: `m2_rag/src/lexical.py` (BM25 con `rank_bm25`, minúsculas + sin tildes + lista de palabras vacías editable que conserva negaciones, tiempos y rangos; `use_stopwords` para medir con y sin lista). Se arma desde los chunks de la colección de Chroma.
 - [ ] **10. Fusión híbrida** (RRF u otra) y documentar el método. Buscar casos donde la léxica rescata a la vectorial y al revés.
-- [ ] **11. Estrategia A de chunking** (tamaño fijo con overlap), en su propia colección.
+- [ ] **11. Estrategia A de chunking** (tamaño fijo con overlap), en su propia colección. *Adelantado:* la función `chunk_fixed_size` ya está escrita (400 caracteres, overlap 80, 27 chunks); falta indexarla en su colección y probar otras configuraciones (por ejemplo 300/60 y 600/100) con el runner.
 
 ### Fase 3 — Evaluación
 

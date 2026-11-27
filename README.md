@@ -46,6 +46,9 @@ Completar `.env` con las claves reales (nunca se suben a Git):
 | `OPENAI_API_KEY` | Sí | Proveedor principal y moderación. La clave necesita los permisos *Chat completions* y *Moderations*. |
 | `GOOGLE_API_KEY` | Para el fallback | Gemini. |
 | `GEMINI_MODEL` | No | Modelo de Gemini; por defecto `gemini-3.5-flash-lite`. |
+| `EMBEDDING_MODEL` | M2 | Modelo de embeddings (el mismo para indexar y consultar). Propuesto: `text-embedding-3-small`. |
+| `CHROMA_PERSIST_DIR` | M2 | Carpeta del índice de Chroma (`./m2_rag/chroma_db`). |
+| `TOP_K` | M2 | Chunks que se recuperan por consulta. |
 
 ## Tests
 

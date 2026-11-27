@@ -4,6 +4,9 @@
 *.env
 !.env.example
 
+# Índice vectorial de M2 (se reconstruye con la ingesta)
+chroma_db/
+
 # Entorno virtual y caches de Python
 .venv/
 venv/
