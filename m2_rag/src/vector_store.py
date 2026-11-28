@@ -3,6 +3,8 @@
 La ingesta construye el índice (rebuild_collection + add_chunks); la consulta solo lo lee (open_collection + search).
 Los vectores los calculamos nosotros (m2_rag/src/embeddings.py): Chroma nunca calcula embeddings por su cuenta.
 """
+import hashlib
+import json
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -90,6 +92,17 @@ def add_chunks(coleccion: chromadb.Collection, chunks: list[Chunk], vectors: lis
         documents=[c.text for c in chunks],
         metadatas=[{"source": c.source, "section": c.section, "strategy": c.strategy} for c in chunks],
     )
+
+
+def index_fingerprint(coleccion: chromadb.Collection) -> str:
+    """Huella del contenido del índice (ids y textos de los chunks): cambia si el corpus o el chunking cambian.
+
+    Sirve para invalidar la caché de respuestas cuando se vuelve a indexar con contenido distinto. Reindexar el mismo
+    corpus con la misma estrategia da la misma huella, así que la caché sigue valiendo.
+    """
+    datos = coleccion.get(include=["documents"])
+    pares = sorted(zip(datos["ids"], datos["documents"]))
+    return hashlib.sha256(json.dumps(pares, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def search(coleccion: chromadb.Collection, query_vector: list[float], top_k: int) -> list[SearchHit]:

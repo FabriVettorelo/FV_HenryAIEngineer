@@ -15,7 +15,7 @@ TEMPERATURE = 0  # responder con lo que dicen los documentos pide respuestas est
 MAX_TOKENS = 500
 PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
 PROMPT_FILES = {"v1": "generation.yaml", "v2": "generation_v2.yaml"}  # versiones comparables con el runner
-DEFAULT_PROMPT_VERSION = "v1"  # se cambia a "v2" cuando las mediciones lo respalden
+DEFAULT_PROMPT_VERSION = "v2"  # elegido por mediciones: menos rechazos indebidos que v1, sin perder rechazos correctos (docs/M2)
 PROMPT_PATH = PROMPTS_DIR / PROMPT_FILES[DEFAULT_PROMPT_VERSION]
 
 REFUSAL_MESSAGE = "No encontré esa información en la documentación oficial de Nubbix."  # el prompt pide esta frase exacta

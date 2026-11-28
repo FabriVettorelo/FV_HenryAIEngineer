@@ -28,6 +28,10 @@ Checklist de trabajo para ir construyendo Nubbix Assist de a poco. Cada paso es 
 | Vector DB | Chroma local persistente | Quien revise puede clonar e indexar sin credenciales |
 | Estrategia por encabezados | 1 chunk por sección `##`: 18 chunks de 273 a 557 caracteres | Cada sección es una idea completa; no cumple por sí sola el mínimo de 20 |
 | Estrategia de tamaño fijo | 400 caracteres con overlap 80 (20 %): 27 chunks | 400 se parece al tamaño promedio de una sección (447); valores de la industria (800–1024 tokens) darían 1 chunk por documento |
+| Chunking elegido | **headers** (por encabezados) | Mejor retrieval en las 6 comparaciones (3 búsquedas × k=3 y k=5; MRR +0,07 a +0,14); empata en generación; no parte ideas (en q19 `fixed` cortó `#it-ops`); citas por sección con nombre. Limitación: depende de que el corpus tenga secciones cortas de un solo tema |
+| Búsqueda por defecto | **hybrid** (vector + BM25 con RRF, k=60, 10 candidatos por buscador) | Cumple la consigna, protege contra términos exactos (ExpenseHub, #it-ops) y con `fixed` supera a la vectorial sola (MRR 0,850 vs 0,802). Con `headers`, `vector` sola rinde igual o apenas mejor (0,944 vs 0,924; dentro del ruido). Costo idéntico: BM25 corre local y no hace llamadas a la API |
+| Prompt del generador | **v2** (`generation_v2.yaml`) | Rechazos indebidos 6 → 2 sobre 102 respuestas; rechazo correcto 5/5 en ambos; corrección +0,015 a +0,073 |
+| Caché | Disco, dos niveles (embeddings de preguntas y respuestas completas) | Una pregunta repetida no llama a ninguna API (5,97 s → 1,56 s; 0 líneas nuevas en metrics.jsonl). Clave = pregunta normalizada + estrategia + modo + top_k + modelos + hash del prompt + huella del índice |
 
 ## Pasos
 
@@ -50,20 +54,20 @@ Checklist de trabajo para ir construyendo Nubbix Assist de a poco. Cada paso es 
 
 - [x] **9. Búsqueda léxica** (BM25 o full-text). Hecho: `m2_rag/src/lexical.py` (BM25 con `rank_bm25`, minúsculas + sin tildes + lista de palabras vacías editable que conserva negaciones, tiempos y rangos; `use_stopwords` para medir con y sin lista). Se arma desde los chunks de la colección de Chroma.
 - [x] **10. Fusión híbrida** (RRF u otra) y documentar el método. Buscar casos donde la léxica rescata a la vectorial y al revés.
-- [ ] **11. Estrategia A de chunking** (tamaño fijo con overlap), en su propia colección. *Adelantado:* la función `chunk_fixed_size` ya está escrita (400 caracteres, overlap 80, 27 chunks); falta indexarla en su colección y probar otras configuraciones (por ejemplo 300/60 y 600/100) con el runner.
+- [x] **11. Estrategia A de chunking** (tamaño fijo con overlap), en su propia colección. *Adelantado:* la función `chunk_fixed_size` ya está escrita (400 caracteres, overlap 80, 27 chunks); falta indexarla en su colección y probar otras configuraciones (por ejemplo 300/60 y 600/100) con el runner. Cerrado 2026-11-28: indexada en nubbix_fixed y comparada; probar otras configuraciones (300/60, 600/100) queda OMITIDO por tiempo (no es requisito de la consigna) y se documenta como mejora futura: 400/80 no fue optimizado.
 
 ### Fase 3 — Evaluación
 
 - [x] **12. Golden dataset** (≥25 preguntas, con los 5 tipos, chunks esperados etiquetados por estrategia). Empezarlo antes y revisarlo a mano. Hecho: 39 preguntas (7 tipos) en `m2_rag/evals/dataset.jsonl`; chunks esperados calculados desde la evidencia con `python -m m2_rag.evals.label_dataset`.
 - [x] **13. Runner de retrieval:** precision@k, recall@k, hit rate y MRR. Hecho: `python -m m2_rag.evals.runner` (estrategias y modos, global y por tipo, `--details`). Corrida k=5 de 2026-11-27 anotada en la conversación; falta volcarla a docs/M2/RESULTADOS.md.
 - [x] **14. Groundedness** con LLM-as-judge (prompt en YAML). Hecho: `python -m m2_rag.evals.groundedness` (juez gpt-4o-mini, prompt v1). Corrida de 2026-11-28 guardada en m2_rag/evals/results/; hallazgo clave: rechazos indebidos de q37/q38, no medidos por el puntaje.
-- [ ] **15. Comparar las dos estrategias** con los mismos datos y el mismo `top_k`, y decidir con números.
+- [x] **15. Comparar las dos estrategias** con los mismos datos y el mismo `top_k`, y decidir con números. Hecho: decisión en la tabla de arriba (headers + hybrid + prompt v2); tabla comparativa completa pendiente de volcar a docs/M2/RESULTADOS.md y README.
 
 ### Fase 4 — Cierre
 
-- [x] **16. Rechazo honesto** (bonus): respuesta de rechazo consistente y métrica de rechazo correcto. Hecho: prompt v2 (generation_v2.yaml) mide rechazos en ambas direcciones; falta decidir si pasa a ser el predeterminado.
-- [ ] **17. Tests** (sin API) para chunking, fusión y métricas, y comprobar que los de M1 siguen pasando.
-- [ ] **18. Prueba desde cero:** borrar el índice, reingestar, consultar y evaluar. Verificar que no hay claves expuestas.
-- [ ] **19. README final** en `docs/M2/README.md` (para quien revise), con los números reales del runner, y actualizar el índice raíz y AGENTS.md.
+- [x] **16. Rechazo honesto** (bonus): respuesta de rechazo consistente y métrica de rechazo correcto. Hecho: prompt v2 (generation_v2.yaml) mide rechazos en ambas direcciones; v2 es el predeterminado desde 2026-11-28 (v1: 6 rechazos indebidos de 102 respuestas; v2: 2; rechazo correcto 5/5 en ambos; corrección +0,015 a +0,073).
+- [x] **17. Tests** (sin API) para chunking, fusión y métricas, y comprobar que los de M1 siguen pasando. Hecho: 265 tests pasan (122 de M2, sin API; 143 de M1). Cubren chunking, léxica, RRF y modos, vector store (Chroma temporal), ingesta, generador, CLI, caché, métricas de retrieval, jueces e integridad del dataset.
+- [x] **18. Prueba desde cero:** borrar el índice, reingestar, consultar y evaluar. Verificar que no hay claves expuestas. Hecho 2026-11-28: índice y caché movidos, consulta sin índice falla con mensaje claro (exit 2), reingesta de ambas estrategias (US$ 0,00010), consultas reales OK y runner reproduce exactamente las MRR anteriores (0,944 / 0,924 / 0,829 headers; 0,802 / 0,850 / 0,762 fixed). Sin claves en ningún archivo (solo un 'sk-' ficticio en un test de M1). Reinstalación en venv limpio hecha 2026-11-28: `pip install -r requirements.txt` sin errores, 270 tests pasan y la CLI arranca.
+- [x] **19. README final** en `docs/M2/README.md` (para quien revise), con los números reales del runner, y actualizar el índice raíz y AGENTS.md. Hecho 2026-11-28: docs/M2/README.md y docs/M2/RESULTADOS.md (misma división que M1), README raíz y AGENTS.md actualizados; tabla del README sale de `python -m m2_rag.evals.runner --generation --correctness`.
 - [ ] **20. Tag `m2-entrega`.**
 - [ ] *Extras, solo si sobra tiempo y con efecto medido:* re-ranking, query rewriting, UI mínima.

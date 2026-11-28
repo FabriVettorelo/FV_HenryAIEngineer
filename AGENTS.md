@@ -2,7 +2,7 @@
 
 ## Contexto y objetivo
 
-Proyecto Integrador de AI Engineering de Henry, que crece por módulos sobre la misma base (Nubbix, soporte al cliente). **M1** (entregado, tag `m1-entrega`): CLI que clasifica consultas, propone respuestas y sugiere acciones para un agente humano. **M2** (en curso): embeddings y búsqueda por coseno sobre políticas de la empresa en una base de datos. M3 y M4 vendrán después.
+Proyecto Integrador de AI Engineering de Henry, que crece por módulos sobre la misma base (Nubbix, soporte al cliente). **M1** (entregado, tag `m1-entrega`): CLI que clasifica consultas, propone respuestas y sugiere acciones para un agente humano. **M2** (entregado, tag `m2-entrega`): Nubbix Assist, un asistente RAG con citas sobre la documentación interna (HR, IT y Finance). M3 y M4 vendrán después.
 
 ## Organización de la documentación
 
@@ -35,6 +35,14 @@ Proyecto Integrador de AI Engineering de Henry, que crece por módulos sobre la 
 - Métricas append-only por request en `data/metrics.jsonl`: timestamp, tokens de prompt/completion/total, latencia en segundos y costo estimado en USD. Documentar cómo se calcula el costo.
 - Usar JSONL para métricas; la guía indica no usar SQLite ni otra base de datos para este propósito.
 
+## Contrato y requisitos de M2 que se deben preservar
+
+- La ingesta construye el índice y la consulta **solo lo lee**. Mismo modelo de embeddings para indexar y consultar. Una colección de Chroma por estrategia.
+- La respuesta usa **solo** los chunks recuperados y cita con `[chunk_id]`; si no hay respuesta, la frase fija de rechazo. La salida por stdout es **solo** el JSON del contrato `{user_question, system_answer, chunks_related}`.
+- Cualquier cambio de chunking, corpus o parámetros obliga a volver a correr `python -m m2_rag.evals.label_dataset` (un test lo comprueba). Cualquier cambio de prompt se mide con el runner y se compara con la versión anterior antes de cambiar el predeterminado.
+- Las cifras de retrieval son deterministas y deben coincidir con el runner; las de generación varían entre corridas y se documentan como tales. Los jueces son ruidosos: se usan para comparar y para encontrar fallos, no como valores absolutos.
+- Las evals que llaman a la API cuestan dinero: no correrlas sin que el usuario lo haya autorizado. `pytest` no llama a ninguna API.
+
 ## Seguridad y configuración
 
 - Claves mediante variables de entorno; `.env.example` contiene solo nombres y valores ficticios.
@@ -55,11 +63,21 @@ Los comandos de la CLI y de los evals están definidos (ver `docs/M1/README.md`)
 
 ## Estado actual del proyecto
 
-### M2 (en curso)
+### M2 (entregado)
 
-**Nubbix Assist**: RAG sobre la documentación interna (HR, IT, Finance) con citas. La consigna y el checklist están en `docs/M2/CONSIGNA.md` (documento de trabajo: marcar las casillas a medida que se avanza). Al final, `docs/M2/README.md` será el documento definitivo para quien revise (qué se hizo y cómo ejecutarlo), con los números reales del runner.
+**Nubbix Assist**: RAG sobre la documentación interna (HR, IT, Finance) con citas. La consigna y su checklist de trabajo están en `docs/M2/CONSIGNA.md`; la documentación definitiva es `docs/M2/README.md` (uso, decisiones, comparación de chunking, costos y limitaciones) y `docs/M2/RESULTADOS.md` (evidencia). El plan de trabajo con las decisiones tomadas está en `docs/M2/PLAN.md`.
 
-Requisitos clave: ingesta por comando y por estrategia (índice persistente, una colección por estrategia), 2 estrategias de chunking comparadas con métricas, búsqueda híbrida (léxica + vectorial) con fusión documentada, salida JSON `{user_question, system_answer, chunks_related}`, golden dataset ≥25, evals separados de retrieval y groundedness (LLM-as-judge) y prompts en YAML. Sin implementar todavía.
+Implementado:
+
+- **Ingesta** (`m2_rag/ingest/`): `python -m m2_rag.ingest.ingest --strategy {headers,fixed}`; dos estrategias de chunking (`headers`: 18 chunks; `fixed` 400/80: 27) en colecciones separadas de Chroma (`m2_rag/chroma_db/`, no se versiona). Embeddings `text-embedding-3-small`; el modelo se guarda en la colección y se comprueba al consultar.
+- **Consulta** (`m2_rag/src/`): `python -m m2_rag.src.query "…"` (por defecto `--strategy headers --mode hybrid`). Búsqueda híbrida: vectorial + BM25 (`lexical.py`) fusionadas con RRF (k=60, 10 candidatos por buscador). Salida JSON `{user_question, system_answer, chunks_related}` por stdout, con citas `[chunk_id]`; avisos por stderr; códigos de salida 0, 1 y 2. Frase fija de rechazo: "No encontré esa información en la documentación oficial de Nubbix."
+- **Prompts** en `m2_rag/prompts/`: `generation.yaml` (v1), `generation_v2.yaml` (v2, el predeterminado: corrige premisas falsas en vez de rechazar), `groundedness_judge.yaml` y `correctness_judge.yaml`.
+- **Evals** en `m2_rag/evals/`: `dataset.jsonl` (39 preguntas; los chunks esperados se calculan con `label_dataset.py` desde la evidencia), `runner.py` (retrieval: precision@k, recall@k, hit rate y MRR; con `--generation` y `--correctness`, también groundedness, rechazo correcto y corrección con LLM-as-judge). Las corridas de generación se guardan en `m2_rag/evals/results/`.
+- **Caché** (`m2_rag/src/cache.py`): embeddings de preguntas y respuestas completas en `m2_rag/cache/` (no se versiona); la clave incluye pregunta, estrategia, modo, `top_k`, modelos, texto del prompt y huella del índice. Los evals no usan la caché de respuestas.
+- **Métricas**: las llamadas de generación, jueces y embeddings se registran en `data/metrics.jsonl`.
+- **Tests** en `m2_rag/tests/` (127, sin API).
+
+Decisiones medidas (detalle en `docs/M2/`): `headers` gana en retrieval a `fixed` en las tres búsquedas; en generación las diferencias son ruido (34 preguntas respondibles, jueces ruidosos). Lo que no se hizo: no se optimizó el chunk fijo (solo 400/80), `top_k` ni `RRF_K`; el juez es de la misma familia que el generador.
 
 ### M1 (entregado, 06/11/2026)
 

@@ -8,7 +8,7 @@ from dataclasses import replace
 import chromadb
 from dotenv import load_dotenv
 
-from m2_rag.src import vector_store
+from m2_rag.src import cache, vector_store
 from m2_rag.src.embeddings import embed_texts, get_embedding_model
 from m2_rag.src.lexical import LexicalIndex
 from m2_rag.src.vector_store import SearchHit
@@ -47,6 +47,17 @@ def rrf_fuse(rankings: list[list[SearchHit]], k: int = RRF_K) -> list[SearchHit]
     return [replace(chunks[chunk_id], score=totales[chunk_id]) for chunk_id in orden]
 
 
+def embed_query(question: str, model: str, use_cache: bool = True) -> list[float]:
+    """Vector de la pregunta; si ya se calculó antes con el mismo modelo, sale de la caché y no se paga otra llamada."""
+    clave = cache.make_key(model, cache.normalize_question(question))
+    if use_cache and (guardado := cache.get("embeddings", clave)) is not None:
+        return guardado
+    vector = embed_texts([question], model).vectors[0]
+    if use_cache:
+        cache.put("embeddings", clave, vector)
+    return vector
+
+
 def search_with(
     question: str,
     query_vector: list[float] | None,
@@ -72,11 +83,11 @@ def search_with(
     return rrf_fuse([vector_store.search(coleccion, query_vector, candidatos), lexical.search(question, candidatos)])[:top_k]
 
 
-def retrieve(question: str, strategy: str, top_k: int | None = None, mode: str = "hybrid") -> list[SearchHit]:
+def retrieve(question: str, strategy: str, top_k: int | None = None, mode: str = "hybrid", use_cache: bool = True) -> list[SearchHit]:
     """Los `top_k` chunks más relevantes para la pregunta, según el modo de búsqueda."""
     if mode not in MODES:
         raise ValueError(f"Modo de búsqueda desconocido: {mode!r}. Opciones: {', '.join(MODES)}.")
     modelo = get_embedding_model()
     coleccion = vector_store.open_collection(vector_store.get_client(), strategy, modelo)
-    vector_pregunta = None if mode == "lexical" else embed_texts([question], modelo).vectors[0]  # mismo modelo que la ingesta
+    vector_pregunta = None if mode == "lexical" else embed_query(question, modelo, use_cache)  # mismo modelo que la ingesta
     return search_with(question, vector_pregunta, coleccion, LexicalIndex.from_collection(coleccion), top_k or get_top_k(), mode)

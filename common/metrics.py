@@ -6,11 +6,13 @@ from common.schemas import LLMResponse
 
 METRICS_PATH = Path(__file__).resolve().parent.parent / "data" / "metrics.jsonl"
 
-# USD por 1M de tokens: (entrada, salida). Fuente: páginas oficiales de precios de OpenAI y Google, consultadas el 2026-11-04.
-# En Gemini los tokens de razonamiento se cobran al precio de salida.
+# USD por 1M de tokens: (entrada, salida). Fuente: páginas oficiales de precios de OpenAI y Google, consultadas el 2026-11-04
+# (el modelo de embeddings de OpenAI, el 2026-11-27 en developers.openai.com).
+# En Gemini los tokens de razonamiento se cobran al precio de salida. Los embeddings solo cobran la entrada.
 PRICES = {
     "gpt-4o-mini": (0.15, 0.60),
     "gemini-3.5-flash-lite": (0.30, 2.50),
+    "text-embedding-3-small": (0.02, 0.0),
 }
 
 

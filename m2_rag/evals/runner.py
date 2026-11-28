@@ -1,12 +1,16 @@
 """Runner de evals de retrieval: compara estrategias de chunking y modos de búsqueda sobre el golden dataset.
 
-    python -m m2_rag.evals.runner                          # todas las estrategias y modos, k = TOP_K
+    python -m m2_rag.evals.runner                          # retrieval: todas las estrategias y modos, k = TOP_K
     python -m m2_rag.evals.runner --modes lexical          # solo léxico: gratis, no llama a ninguna API
     python -m m2_rag.evals.runner --strategies headers --modes vector hybrid --k 3 --details
+    python -m m2_rag.evals.runner --generation             # además: groundedness y rechazo correcto (llama al LLM)
+    python -m m2_rag.evals.runner --generation --correctness   # además: corrección contra la respuesta esperada
 
-Mide solo la búsqueda (qué chunks se recuperan), sin llamar al LLM. Las preguntas con `answerable: false` no tienen
-chunk esperado, así que quedan fuera de estas métricas (se evalúan en la etapa de generación).
-Los modos vector e hybrid embeben las preguntas con la API de OpenAI: un solo pedido, fracciones de centavo.
+Retrieval y generación se miden por separado. Retrieval (esta parte) mira solo qué chunks se recuperan, sin llamar al
+LLM; las preguntas con `answerable: false` no tienen chunk esperado y quedan fuera de esas métricas. Los modos vector e
+hybrid embeben las preguntas con la API de OpenAI: un solo pedido, fracciones de centavo.
+Con `--generation` se corre además la etapa de generación (m2_rag/evals/groundedness.py y, con `--correctness`,
+m2_rag/evals/correctness.py) sobre las mismas estrategias; por defecto solo con la búsqueda híbrida, que es la elegida.
 """
 import argparse
 import json
@@ -69,17 +73,22 @@ def print_details(filas: list[dict]) -> None:
 def main(args: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Evalúa el retrieval contra el golden dataset.")
     parser.add_argument("--strategies", nargs="+", choices=sorted(STRATEGIES), default=sorted(STRATEGIES))
-    parser.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES))
+    parser.add_argument("--modes", nargs="+", choices=MODES, help="búsquedas a evaluar (retrieval: todas; generación: hybrid)")
     parser.add_argument("--k", type=int, help="chunks por consulta (por defecto, la variable TOP_K)")
     parser.add_argument("--details", action="store_true", help="lista las preguntas donde el 1.º resultado no es correcto")
+    parser.add_argument("--generation", action="store_true", help="evalúa también la generación (groundedness y rechazo correcto)")
+    parser.add_argument("--correctness", action="store_true", help="con --generation, juzga también la corrección de las respuestas")
     opciones = parser.parse_args(args)
+    if opciones.correctness and not opciones.generation:
+        parser.error("--correctness necesita --generation")
+    modos_retrieval = opciones.modes or list(MODES)
 
     try:
         k = opciones.k or get_top_k()
         todas = load_dataset()
         respondibles = [q for q in todas if q["answerable"]]
         vectors: dict[str, list[float]] = {}
-        if any(m != "lexical" for m in opciones.modes):
+        if any(m != "lexical" for m in modos_retrieval):
             resultado = embed_texts([q["question"] for q in respondibles])  # un único pedido para todas las preguntas
             vectors = {q["id"]: v for q, v in zip(respondibles, resultado.vectors)}
             costo = estimate_embedding_cost(resultado.model, resultado.total_tokens)
@@ -88,7 +97,7 @@ def main(args: list[str] | None = None) -> int:
 
         print(f"Retrieval sobre {len(respondibles)} preguntas respondibles (de {len(todas)}), k = {k}")
         for strategy in opciones.strategies:
-            for mode in opciones.modes:
+            for mode in modos_retrieval:
                 filas = evaluate(strategy, mode, respondibles, vectors, k)
                 por_tipo: dict[str, list[dict]] = defaultdict(list)
                 for f in filas:
@@ -99,7 +108,23 @@ def main(args: list[str] | None = None) -> int:
     except (ValueError, openai.OpenAIError) as error:
         print(f"[error] {type(error).__name__}: {error}", file=sys.stderr)
         return 1
+
+    if opciones.generation:
+        return run_generation(opciones, k)
     return 0
+
+
+def run_generation(opciones: argparse.Namespace, k: int) -> int:
+    """Etapa de generación sobre las mismas estrategias y el mismo k (importa tarde: groundedness usa este módulo)."""
+    from m2_rag.evals import correctness, groundedness
+
+    print("\n##### Generación #####")
+    argumentos = ["--strategies", *opciones.strategies, "--modes", *(opciones.modes or ["hybrid"]), "--k", str(k)]
+    codigo = groundedness.main(argumentos)
+    if codigo == 0 and opciones.correctness:
+        print("\n##### Corrección #####")
+        codigo = correctness.main([])  # juzga la corrida de groundedness que se acaba de guardar
+    return codigo
 
 
 if __name__ == "__main__":
