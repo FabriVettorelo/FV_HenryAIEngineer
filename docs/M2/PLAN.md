@@ -49,19 +49,19 @@ Checklist de trabajo para ir construyendo Nubbix Assist de a poco. Cada paso es 
 ### Fase 2 — Búsqueda híbrida y segunda estrategia
 
 - [x] **9. Búsqueda léxica** (BM25 o full-text). Hecho: `m2_rag/src/lexical.py` (BM25 con `rank_bm25`, minúsculas + sin tildes + lista de palabras vacías editable que conserva negaciones, tiempos y rangos; `use_stopwords` para medir con y sin lista). Se arma desde los chunks de la colección de Chroma.
-- [ ] **10. Fusión híbrida** (RRF u otra) y documentar el método. Buscar casos donde la léxica rescata a la vectorial y al revés.
+- [x] **10. Fusión híbrida** (RRF u otra) y documentar el método. Buscar casos donde la léxica rescata a la vectorial y al revés.
 - [ ] **11. Estrategia A de chunking** (tamaño fijo con overlap), en su propia colección. *Adelantado:* la función `chunk_fixed_size` ya está escrita (400 caracteres, overlap 80, 27 chunks); falta indexarla en su colección y probar otras configuraciones (por ejemplo 300/60 y 600/100) con el runner.
 
 ### Fase 3 — Evaluación
 
-- [ ] **12. Golden dataset** (≥25 preguntas, con los 5 tipos, chunks esperados etiquetados por estrategia). Empezarlo antes y revisarlo a mano.
-- [ ] **13. Runner de retrieval:** precision@k, recall@k, hit rate y MRR.
-- [ ] **14. Groundedness** con LLM-as-judge (prompt en YAML).
+- [x] **12. Golden dataset** (≥25 preguntas, con los 5 tipos, chunks esperados etiquetados por estrategia). Empezarlo antes y revisarlo a mano. Hecho: 39 preguntas (7 tipos) en `m2_rag/evals/dataset.jsonl`; chunks esperados calculados desde la evidencia con `python -m m2_rag.evals.label_dataset`.
+- [x] **13. Runner de retrieval:** precision@k, recall@k, hit rate y MRR. Hecho: `python -m m2_rag.evals.runner` (estrategias y modos, global y por tipo, `--details`). Corrida k=5 de 2026-11-27 anotada en la conversación; falta volcarla a docs/M2/RESULTADOS.md.
+- [x] **14. Groundedness** con LLM-as-judge (prompt en YAML). Hecho: `python -m m2_rag.evals.groundedness` (juez gpt-4o-mini, prompt v1). Corrida de 2026-11-28 guardada en m2_rag/evals/results/; hallazgo clave: rechazos indebidos de q37/q38, no medidos por el puntaje.
 - [ ] **15. Comparar las dos estrategias** con los mismos datos y el mismo `top_k`, y decidir con números.
 
 ### Fase 4 — Cierre
 
-- [ ] **16. Rechazo honesto** (bonus): respuesta de rechazo consistente y métrica de rechazo correcto.
+- [x] **16. Rechazo honesto** (bonus): respuesta de rechazo consistente y métrica de rechazo correcto. Hecho: prompt v2 (generation_v2.yaml) mide rechazos en ambas direcciones; falta decidir si pasa a ser el predeterminado.
 - [ ] **17. Tests** (sin API) para chunking, fusión y métricas, y comprobar que los de M1 siguen pasando.
 - [ ] **18. Prueba desde cero:** borrar el índice, reingestar, consultar y evaluar. Verificar que no hay claves expuestas.
 - [ ] **19. README final** en `docs/M2/README.md` (para quien revise), con los números reales del runner, y actualizar el índice raíz y AGENTS.md.

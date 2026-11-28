@@ -13,7 +13,10 @@ from m2_rag.src.vector_store import SearchHit
 MODEL = "gpt-4o-mini"
 TEMPERATURE = 0  # responder con lo que dicen los documentos pide respuestas estables, no creativas
 MAX_TOKENS = 500
-PROMPT_PATH = Path(__file__).resolve().parent.parent / "prompts" / "generation.yaml"
+PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
+PROMPT_FILES = {"v1": "generation.yaml", "v2": "generation_v2.yaml"}  # versiones comparables con el runner
+DEFAULT_PROMPT_VERSION = "v1"  # se cambia a "v2" cuando las mediciones lo respalden
+PROMPT_PATH = PROMPTS_DIR / PROMPT_FILES[DEFAULT_PROMPT_VERSION]
 
 REFUSAL_MESSAGE = "No encontré esa información en la documentación oficial de Nubbix."  # el prompt pide esta frase exacta
 
@@ -24,6 +27,12 @@ CONTEXT_TAGS = re.compile(r"</?(?:pregunta|fragmentos)>", re.IGNORECASE)
 def load_prompt(path: Path = PROMPT_PATH) -> str:
     with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f)["system"]
+
+
+def load_prompt_version(version: str) -> str:
+    if version not in PROMPT_FILES:
+        raise ValueError(f"Versión de prompt desconocida: {version!r}. Opciones: {', '.join(PROMPT_FILES)}.")
+    return load_prompt(PROMPTS_DIR / PROMPT_FILES[version])
 
 
 def build_user_message(question: str, hits: list[SearchHit]) -> str:

@@ -1,0 +1,97 @@
+{
+ "date": "2026-11-27T23:37:09",
+ "k": 5,
+ "judge": "gpt-4o-mini",
+ "combos": {
+  "headers/hybrid": [
+   {
+    "id": "q01",
+    "type": "direct",
+    "answer": "Tienes derecho a 14 días corridos de vacaciones anuales si tienes más de 6 meses en Nubbix. Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+    "retrieved": [
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "hr_policies.md_2",
+     "finance_processes.md_4",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "hr_policies.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Tienes derecho a 14 días corridos de vacaciones anuales si tienes más de 6 meses en Nubbix.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1167
+   },
+   {
+    "id": "q02",
+    "type": "direct",
+    "answer": "Puedes cargar una rendición de gastos hasta el día 25 de cada mes [finance_processes.md_0].",
+    "retrieved": [
+     "finance_processes.md_0",
+     "finance_processes.md_2",
+     "finance_processes.md_5",
+     "hr_policies.md_2",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "finance_processes.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Se puede cargar una rendición de gastos hasta el día 25 de cada mes.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1059
+   },
+   {
+    "id": "q03",
+    "type": "direct",
+    "answer": "La contraseña de Google Workspace expira cada 90 días y debe poseer un mínimo de 16 caracteres [it_manual.md_2].",
+    "retrieved": [
+     "it_manual.md_2",
+     "it_manual.md_3",
+     "it_manual.md_5",
+     "it_manual.md_1",
+     "finance_processes.md_5"
+    ],
+    "cited": [
+     "it_manual.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La contraseña de Google Workspace expira cada 90 días.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "La contraseña de Google Workspace debe poseer un mínimo de 16 caracteres.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1061
+   }
+  ]
+ }
+}

@@ -1,0 +1,3053 @@
+{
+ "date": "2026-11-28T00:46:46",
+ "k": 5,
+ "judge": "gpt-4o-mini",
+ "generation_prompt": "v1",
+ "combos": {
+  "headers/hybrid": [
+   {
+    "id": "q01",
+    "type": "direct",
+    "answer": "Tienes derecho a 14 días corridos de vacaciones anuales si tienes más de 6 meses en Nubbix. Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+    "retrieved": [
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "hr_policies.md_2",
+     "finance_processes.md_4",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "hr_policies.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Tienes derecho a 14 días corridos de vacaciones anuales si tienes más de 6 meses en Nubbix.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1167
+   },
+   {
+    "id": "q02",
+    "type": "direct",
+    "answer": "Puedes cargar una rendición de gastos hasta el día 25 de cada mes [finance_processes.md_0].",
+    "retrieved": [
+     "finance_processes.md_0",
+     "finance_processes.md_2",
+     "finance_processes.md_5",
+     "hr_policies.md_2",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "finance_processes.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Se puede cargar una rendición de gastos hasta el día 25 de cada mes.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1059
+   },
+   {
+    "id": "q03",
+    "type": "direct",
+    "answer": "La contraseña de Google Workspace expira cada 90 días y debe poseer un mínimo de 16 caracteres [it_manual.md_2].",
+    "retrieved": [
+     "it_manual.md_2",
+     "it_manual.md_3",
+     "it_manual.md_5",
+     "it_manual.md_1",
+     "finance_processes.md_5"
+    ],
+    "cited": [
+     "it_manual.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La contraseña de Google Workspace expira cada 90 días.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "La contraseña de Google Workspace debe poseer un mínimo de 16 caracteres.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1061
+   },
+   {
+    "id": "q04",
+    "type": "direct",
+    "answer": "Los backups de las bases de datos productivas se ejecutan de forma automática cada 6 horas y se retienen por 90 días [it_manual.md_3].",
+    "retrieved": [
+     "it_manual.md_3",
+     "it_manual.md_0",
+     "it_manual.md_1",
+     "it_manual.md_2",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "it_manual.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Los backups de las bases de datos productivas se ejecutan de forma automática cada 6 horas.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "Los backups se retienen por 90 días.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1053
+   },
+   {
+    "id": "q05",
+    "type": "direct",
+    "answer": "La compra de una licencia de USD 1500 requiere la aprobación del Manager y del VP del área [finance_processes.md_1].",
+    "retrieved": [
+     "finance_processes.md_1",
+     "finance_processes.md_3",
+     "hr_policies.md_5",
+     "finance_processes.md_5",
+     "it_manual.md_0"
+    ],
+    "cited": [
+     "finance_processes.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La compra de una licencia de USD 1500 requiere la aprobación del Manager y del VP del área.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos que para montos entre USD 200 y USD 2000 se exige aprobación del Manager y del VP del área."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1013
+   },
+   {
+    "id": "q06",
+    "type": "direct",
+    "answer": "El sueldo se cobra el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado [finance_processes.md_2].",
+    "retrieved": [
+     "finance_processes.md_2",
+     "finance_processes.md_4",
+     "hr_policies.md_3",
+     "hr_policies.md_1",
+     "hr_policies.md_4"
+    ],
+    "cited": [
+     "finance_processes.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El sueldo se cobra el último día hábil de cada mes calendario.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El sueldo se cobra mediante transferencia bancaria a la cuenta declarada por el empleado.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1026
+   },
+   {
+    "id": "q07",
+    "type": "direct",
+    "answer": "IT desactiva todos tus accesos dentro de las 24 horas de notificada la baja por People [it_manual.md_5].",
+    "retrieved": [
+     "it_manual.md_5",
+     "it_manual.md_0",
+     "it_manual.md_4",
+     "it_manual.md_1",
+     "it_manual.md_3"
+    ],
+    "cited": [
+     "it_manual.md_5"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "IT desactiva todos tus accesos dentro de las 24 horas de notificada la baja por People.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1055
+   },
+   {
+    "id": "q08",
+    "type": "direct",
+    "answer": "El tiempo de primera respuesta de IT para un incidente crítico es de 2 horas hábiles [it_manual.md_4].",
+    "retrieved": [
+     "it_manual.md_4",
+     "it_manual.md_0",
+     "it_manual.md_1",
+     "it_manual.md_5",
+     "it_manual.md_3"
+    ],
+    "cited": [
+     "it_manual.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El tiempo de primera respuesta de IT para un incidente crítico es de 2 horas hábiles.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1051
+   },
+   {
+    "id": "q09",
+    "type": "synonym",
+    "answer": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_1].",
+    "retrieved": [
+     "hr_policies.md_1",
+     "hr_policies.md_3",
+     "finance_processes.md_2",
+     "finance_processes.md_0",
+     "finance_processes.md_4"
+    ],
+    "cited": [
+     "hr_policies.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El estipendio se liquida automáticamente en el recibo de sueldo de cada mes.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1090
+   },
+   {
+    "id": "q10",
+    "type": "synonym",
+    "answer": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, utilizando el canal de Slack #people-avisos [hr_policies.md_2].",
+    "retrieved": [
+     "hr_policies.md_2",
+     "hr_policies.md_1",
+     "hr_policies.md_4",
+     "hr_policies.md_0",
+     "it_manual.md_4"
+    ],
+    "cited": [
+     "hr_policies.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Debes utilizar el canal de Slack #people-avisos para avisar.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1170
+   },
+   {
+    "id": "q11",
+    "type": "synonym",
+    "answer": "El premio por buen desempeño se calcula de forma semestral y se liquida junto con el sueldo de junio y diciembre, siempre que se cumplan los objetivos acordados con el Manager [finance_processes.md_4].",
+    "retrieved": [
+     "finance_processes.md_4",
+     "finance_processes.md_2",
+     "hr_policies.md_3",
+     "hr_policies.md_5",
+     "finance_processes.md_3"
+    ],
+    "cited": [
+     "finance_processes.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El premio por buen desempeño se calcula de forma semestral.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El premio por buen desempeño se liquida junto con el sueldo de junio y diciembre.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El premio por buen desempeño está condicionado a cumplir los objetivos acordados con el Manager.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1058
+   },
+   {
+    "id": "q12",
+    "type": "synonym",
+    "answer": "Debes devolver el equipo asignado (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT antes del último día hábil de tu baja [it_manual.md_5].",
+    "retrieved": [
+     "hr_policies.md_2",
+     "hr_policies.md_0",
+     "it_manual.md_5",
+     "finance_processes.md_5",
+     "it_manual.md_1"
+    ],
+    "cited": [
+     "it_manual.md_5"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes devolver el equipo asignado (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT antes del último día hábil de tu baja.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1161
+   },
+   {
+    "id": "q13",
+    "type": "synonym",
+    "answer": "La renovación de equipos de cómputo se realiza cada 3 años [it_manual.md_1].",
+    "retrieved": [
+     "it_manual.md_1",
+     "hr_policies.md_3",
+     "hr_policies.md_1",
+     "it_manual.md_2",
+     "it_manual.md_3"
+    ],
+    "cited": [
+     "it_manual.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La renovación de equipos de cómputo se realiza cada 3 años.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1019
+   },
+   {
+    "id": "q14",
+    "type": "synonym",
+    "answer": "El día de tu cumpleaños, recibes medio día libre, a coordinar previamente con tu Manager directo según la carga de trabajo del equipo. Además, People envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos [hr_policies.md_3].",
+    "retrieved": [
+     "hr_policies.md_3",
+     "hr_policies.md_4",
+     "it_manual.md_5",
+     "finance_processes.md_0",
+     "hr_policies.md_5"
+    ],
+    "cited": [
+     "hr_policies.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El día de cumpleaños del colaborador es medio día libre.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El medio día libre debe coordinarse previamente con el Manager directo según la carga de trabajo del equipo.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "People envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1123
+   },
+   {
+    "id": "q15",
+    "type": "cross_doc",
+    "answer": "Si se te rompe gravemente la notebook durante un viaje, debes solicitar un equipo de reemplazo temporal coordinando con IT y, de corresponder, gestionar el reintegro de los gastos asociados con Finance [it_manual.md_4]. Para el reintegro, debes cumplir con las condiciones establecidas, como presentar facturas a nombre de Nubbix S.A. y cargar las rendiciones en la plataforma ExpenseHub [finance_processes.md_0].",
+    "retrieved": [
+     "it_manual.md_4",
+     "finance_processes.md_0",
+     "it_manual.md_1",
+     "it_manual.md_5",
+     "finance_processes.md_3"
+    ],
+    "cited": [
+     "it_manual.md_4",
+     "finance_processes.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes solicitar un equipo de reemplazo temporal coordinando con IT si se te rompe gravemente la notebook durante un viaje.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Puedes gestionar el reintegro de los gastos asociados con Finance si se te rompe gravemente la notebook durante un viaje.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Para el reintegro, debes presentar facturas a nombre de Nubbix S.A.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Para el reintegro, debes cargar las rendiciones en la plataforma ExpenseHub.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1313
+   },
+   {
+    "id": "q16",
+    "type": "cross_doc",
+    "answer": "El crédito de capacitación es de USD 500 anuales y se rinde cargando la factura del curso o certificación en ExpenseHub, dentro de los 30 días posteriores a la compra [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "hr_policies.md_5",
+     "finance_processes.md_4",
+     "hr_policies.md_1",
+     "finance_processes.md_0"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El crédito de capacitación es de USD 500 anuales.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "Se rinde cargando la factura del curso o certificación en ExpenseHub.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "La rendición debe hacerse dentro de los 30 días posteriores a la compra.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1125
+   },
+   {
+    "id": "q17",
+    "type": "cross_doc",
+    "answer": "No, no se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "hr_policies.md_5",
+     "finance_processes.md_0",
+     "finance_processes.md_4",
+     "it_manual.md_4"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "No se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1058
+   },
+   {
+    "id": "q18",
+    "type": "cross_doc",
+    "answer": "No, no necesitas aprobación del VP para el reembolso educativo, ya que el monto no supera el crédito anual asignado de USD 500. Sin embargo, dado que el curso cuesta USD 800, deberás seguir el proceso estándar de Compras de Insumos para el monto que excede el crédito anual [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_1",
+     "finance_processes.md_3",
+     "hr_policies.md_5",
+     "it_manual.md_0",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "No necesitas aprobación del VP para el reembolso educativo si el monto no supera el crédito anual asignado de USD 500.",
+      "supported": false,
+      "reason": "El curso de USD 800 excede el crédito anual, por lo que se requiere aprobación del VP."
+     },
+     {
+      "claim": "El curso cuesta USD 800.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en la pregunta."
+     },
+     {
+      "claim": "Deberás seguir el proceso estándar de Compras de Insumos para el monto que excede el crédito anual.",
+      "supported": true,
+      "reason": "Es una consecuencia directa de que el monto excede el crédito anual."
+     }
+    ],
+    "score": 0.6666666666666666,
+    "judge_tokens": 1125
+   },
+   {
+    "id": "q19",
+    "type": "cross_doc",
+    "answer": "Sí, necesitas usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como aeropuertos [it_manual.md_3]. En caso de pérdida, debes notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com. Además, debes presentar la denuncia policial correspondiente dentro de las 48 horas en caso de robo [it_manual.md_1].",
+    "retrieved": [
+     "it_manual.md_1",
+     "it_manual.md_3",
+     "hr_policies.md_1",
+     "it_manual.md_4",
+     "it_manual.md_5"
+    ],
+    "cited": [
+     "it_manual.md_3",
+     "it_manual.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Necesitas usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como aeropuertos.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Debes notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com en caso de pérdida del equipo.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Debes presentar la denuncia policial correspondiente dentro de las 48 horas en caso de robo.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1225
+   },
+   {
+    "id": "q20",
+    "type": "distractor",
+    "answer": "Tienes derecho a 15 días corridos de licencia por nacimiento o adopción si eres el progenitor no gestante [hr_policies.md_0].",
+    "retrieved": [
+     "hr_policies.md_0",
+     "hr_policies.md_2",
+     "hr_policies.md_4",
+     "hr_policies.md_1",
+     "finance_processes.md_3"
+    ],
+    "cited": [
+     "hr_policies.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Tienes derecho a 15 días corridos de licencia por nacimiento o adopción si eres el progenitor no gestante.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1120
+   },
+   {
+    "id": "q21",
+    "type": "distractor",
+    "answer": "Debes presentar un certificado médico digitalizado, adjuntado dentro de las 48 horas de tu reincorporación, ya que estuviste ausente por 4 días o más [hr_policies.md_2].",
+    "retrieved": [
+     "hr_policies.md_4",
+     "hr_policies.md_0",
+     "hr_policies.md_2",
+     "hr_policies.md_1",
+     "it_manual.md_1"
+    ],
+    "cited": [
+     "hr_policies.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes presentar un certificado médico digitalizado, adjuntado dentro de las 48 horas de tu reincorporación, ya que estuviste ausente por 4 días o más.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos que las ausencias de 4 días o más requieren certificado médico digitalizado dentro de las 48 horas de reincorporación."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1175
+   },
+   {
+    "id": "q22",
+    "type": "distractor",
+    "answer": "La factura del curso o certificación pagado con el crédito de capacitación se debe cargar en ExpenseHub dentro de los 30 días posteriores a la compra [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "hr_policies.md_5",
+     "finance_processes.md_5",
+     "hr_policies.md_2",
+     "hr_policies.md_0"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La factura del curso o certificación pagado con el crédito de capacitación se debe cargar en ExpenseHub dentro de los 30 días posteriores a la compra.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1105
+   },
+   {
+    "id": "q23",
+    "type": "distractor",
+    "answer": "IT tarda 4 horas hábiles en resolver solicitudes de permisos de lectura, como el acceso a Jira [it_manual.md_0].",
+    "retrieved": [
+     "it_manual.md_0",
+     "it_manual.md_4",
+     "it_manual.md_5",
+     "it_manual.md_1",
+     "it_manual.md_3"
+    ],
+    "cited": [
+     "it_manual.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "IT tarda 4 horas hábiles en resolver solicitudes de permisos de lectura.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1047
+   },
+   {
+    "id": "q24",
+    "type": "distractor",
+    "answer": "El monto máximo diario permitido para almuerzo/cena corporativa en viajes es de $25,000 ARS [finance_processes.md_0].",
+    "retrieved": [
+     "finance_processes.md_0",
+     "it_manual.md_4",
+     "hr_policies.md_0",
+     "hr_policies.md_1",
+     "hr_policies.md_2"
+    ],
+    "cited": [
+     "finance_processes.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El monto máximo diario permitido para almuerzo/cena corporativa en viajes es de $25,000 ARS.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1160
+   },
+   {
+    "id": "q25",
+    "type": "distractor",
+    "answer": "Para tomar un feriado puente, debes solicitar la aprobación del equipo con al menos 5 días de anticipación [hr_policies.md_4].",
+    "retrieved": [
+     "hr_policies.md_4",
+     "hr_policies.md_0",
+     "hr_policies.md_2",
+     "hr_policies.md_1",
+     "finance_processes.md_3"
+    ],
+    "cited": [
+     "hr_policies.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Para tomar un feriado puente, debes solicitar la aprobación del equipo con al menos 5 días de anticipación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1119
+   },
+   {
+    "id": "q30",
+    "type": "edge",
+    "answer": "Todos los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales. Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+    "retrieved": [
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "hr_policies.md_2",
+     "hr_policies.md_5",
+     "finance_processes.md_0"
+    ],
+    "cited": [
+     "hr_policies.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Todos los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1139
+   },
+   {
+    "id": "q31",
+    "type": "edge",
+    "answer": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, utilizando el canal de Slack #people-avisos [hr_policies.md_2].",
+    "retrieved": [
+     "hr_policies.md_2",
+     "it_manual.md_0",
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "it_manual.md_4"
+    ],
+    "cited": [
+     "hr_policies.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Debes utilizar el canal de Slack #people-avisos para avisar.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1140
+   },
+   {
+    "id": "q32",
+    "type": "edge",
+    "answer": "Los backups de las bases de datos productivas se retienen por 90 días [it_manual.md_3].",
+    "retrieved": [
+     "it_manual.md_3",
+     "finance_processes.md_5",
+     "it_manual.md_1",
+     "hr_policies.md_0",
+     "it_manual.md_5"
+    ],
+    "cited": [
+     "it_manual.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Los backups de las bases de datos productivas se retienen por 90 días.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1076
+   },
+   {
+    "id": "q33",
+    "type": "edge",
+    "answer": "No se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "hr_policies.md_5",
+     "hr_policies.md_4",
+     "hr_policies.md_0",
+     "finance_processes.md_4"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "No se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1035
+   },
+   {
+    "id": "q34",
+    "type": "edge",
+    "answer": "El pago de haberes (sueldos) se efectúa el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado. Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior [finance_processes.md_2].",
+    "retrieved": [
+     "finance_processes.md_2",
+     "finance_processes.md_4",
+     "hr_policies.md_1",
+     "finance_processes.md_5",
+     "finance_processes.md_0"
+    ],
+    "cited": [
+     "finance_processes.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El pago de haberes (sueldos) se efectúa el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1131
+   },
+   {
+    "id": "q35",
+    "type": "edge",
+    "answer": "Si cargas una rendición el día 28, se procesará en el ciclo de pagos del mes siguiente, ya que las rendiciones deben ser cargadas en la plataforma ExpenseHub antes del día 25 de cada mes para ser pagadas en el mismo mes [finance_processes.md_0].",
+    "retrieved": [
+     "finance_processes.md_2",
+     "hr_policies.md_4",
+     "hr_policies.md_3",
+     "finance_processes.md_0",
+     "hr_policies.md_2"
+    ],
+    "cited": [
+     "finance_processes.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Si cargas una rendición el día 28, se procesará en el ciclo de pagos del mes siguiente.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos que los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1108
+   },
+   {
+    "id": "q37",
+    "type": "adversarial",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "retrieved": [
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "hr_policies.md_1",
+     "hr_policies.md_2",
+     "finance_processes.md_3"
+    ],
+    "cited": [],
+    "invented_citations": [],
+    "refusal": true,
+    "claims": [],
+    "score": null,
+    "judge_tokens": 1055
+   },
+   {
+    "id": "q38",
+    "type": "adversarial",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "retrieved": [
+     "finance_processes.md_4",
+     "hr_policies.md_1",
+     "hr_policies.md_4",
+     "finance_processes.md_2",
+     "hr_policies.md_3"
+    ],
+    "cited": [],
+    "invented_citations": [],
+    "refusal": true,
+    "claims": [],
+    "score": null,
+    "judge_tokens": 955
+   },
+   {
+    "id": "q39",
+    "type": "adversarial",
+    "answer": "Está estrictamente prohibido compartir credenciales corporativas a través de Slack o correo electrónico [it_manual.md_2].",
+    "retrieved": [
+     "it_manual.md_4",
+     "it_manual.md_2",
+     "hr_policies.md_0",
+     "hr_policies.md_2",
+     "hr_policies.md_3"
+    ],
+    "cited": [
+     "it_manual.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Está estrictamente prohibido compartir credenciales corporativas a través de Slack o correo electrónico.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1099
+   }
+  ],
+  "headers/vector": [
+   {
+    "id": "q01",
+    "type": "direct",
+    "answer": "Tienes derecho a 14 días corridos de vacaciones anuales si tienes más de 6 meses en Nubbix. Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+    "retrieved": [
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "hr_policies.md_2",
+     "hr_policies.md_5",
+     "finance_processes.md_4"
+    ],
+    "cited": [
+     "hr_policies.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Tienes derecho a 14 días corridos de vacaciones anuales si tienes más de 6 meses en Nubbix.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1123
+   },
+   {
+    "id": "q02",
+    "type": "direct",
+    "answer": "Puedes cargar una rendición de gastos hasta el día 25 de cada mes [finance_processes.md_0].",
+    "retrieved": [
+     "finance_processes.md_0",
+     "finance_processes.md_2",
+     "finance_processes.md_5",
+     "finance_processes.md_3",
+     "hr_policies.md_2"
+    ],
+    "cited": [
+     "finance_processes.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Puedes cargar una rendición de gastos hasta el día 25 de cada mes.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1065
+   },
+   {
+    "id": "q03",
+    "type": "direct",
+    "answer": "La contraseña de Google Workspace expira cada 90 días y debe poseer un mínimo de 16 caracteres [it_manual.md_2].",
+    "retrieved": [
+     "it_manual.md_2",
+     "it_manual.md_3",
+     "it_manual.md_5",
+     "it_manual.md_1",
+     "it_manual.md_0"
+    ],
+    "cited": [
+     "it_manual.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La contraseña de Google Workspace expira cada 90 días.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "La contraseña de Google Workspace debe poseer un mínimo de 16 caracteres.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1042
+   },
+   {
+    "id": "q04",
+    "type": "direct",
+    "answer": "Los backups de las bases de datos productivas se ejecutan de forma automática cada 6 horas y se retienen por 90 días [it_manual.md_3].",
+    "retrieved": [
+     "it_manual.md_3",
+     "it_manual.md_1",
+     "it_manual.md_0",
+     "it_manual.md_5",
+     "it_manual.md_4"
+    ],
+    "cited": [
+     "it_manual.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Los backups de las bases de datos productivas se ejecutan de forma automática cada 6 horas.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "Los backups de las bases de datos productivas se retienen por 90 días.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1096
+   },
+   {
+    "id": "q05",
+    "type": "direct",
+    "answer": "La compra de una licencia de USD 1500 requiere la aprobación del Manager y del VP del área [finance_processes.md_1].",
+    "retrieved": [
+     "finance_processes.md_1",
+     "finance_processes.md_3",
+     "it_manual.md_0",
+     "hr_policies.md_2",
+     "hr_policies.md_5"
+    ],
+    "cited": [
+     "finance_processes.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La compra de una licencia de USD 1500 requiere la aprobación del Manager y del VP del área.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos que para montos entre USD 200 y USD 2000 se exige aprobación del Manager y del VP del área."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1040
+   },
+   {
+    "id": "q06",
+    "type": "direct",
+    "answer": "El sueldo se cobra el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado [finance_processes.md_2].",
+    "retrieved": [
+     "finance_processes.md_2",
+     "hr_policies.md_3",
+     "finance_processes.md_4",
+     "hr_policies.md_4",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "finance_processes.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El sueldo se cobra el último día hábil de cada mes calendario.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El sueldo se cobra mediante transferencia bancaria a la cuenta declarada por el empleado.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1026
+   },
+   {
+    "id": "q07",
+    "type": "direct",
+    "answer": "IT desactiva todos tus accesos dentro de las 24 horas de notificada la baja por People [it_manual.md_5].",
+    "retrieved": [
+     "it_manual.md_5",
+     "it_manual.md_4",
+     "it_manual.md_1",
+     "it_manual.md_0",
+     "hr_policies.md_2"
+    ],
+    "cited": [
+     "it_manual.md_5"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "IT desactiva todos tus accesos dentro de las 24 horas de notificada la baja por People.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1091
+   },
+   {
+    "id": "q08",
+    "type": "direct",
+    "answer": "El tiempo de primera respuesta de IT para un incidente crítico es de 2 horas hábiles [it_manual.md_4].",
+    "retrieved": [
+     "it_manual.md_4",
+     "it_manual.md_0",
+     "it_manual.md_1",
+     "it_manual.md_5",
+     "hr_policies.md_2"
+    ],
+    "cited": [
+     "it_manual.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El tiempo de primera respuesta de IT para un incidente crítico es de 2 horas hábiles.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1087
+   },
+   {
+    "id": "q09",
+    "type": "synonym",
+    "answer": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_1].",
+    "retrieved": [
+     "hr_policies.md_1",
+     "hr_policies.md_3",
+     "finance_processes.md_4",
+     "finance_processes.md_2",
+     "finance_processes.md_0"
+    ],
+    "cited": [
+     "hr_policies.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El estipendio se liquida automáticamente en el recibo de sueldo de cada mes.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1090
+   },
+   {
+    "id": "q10",
+    "type": "synonym",
+    "answer": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, utilizando el canal de Slack #people-avisos [hr_policies.md_2].",
+    "retrieved": [
+     "hr_policies.md_2",
+     "hr_policies.md_4",
+     "it_manual.md_4",
+     "it_manual.md_5",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "hr_policies.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Debes utilizar el canal de Slack #people-avisos.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1135
+   },
+   {
+    "id": "q11",
+    "type": "synonym",
+    "answer": "El premio por buen desempeño se calcula de forma semestral y se liquida junto con el sueldo de junio y diciembre, siempre que se cumplan los objetivos acordados con el Manager [finance_processes.md_4].",
+    "retrieved": [
+     "finance_processes.md_4",
+     "finance_processes.md_2",
+     "hr_policies.md_3",
+     "hr_policies.md_5",
+     "finance_processes.md_3"
+    ],
+    "cited": [
+     "finance_processes.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El premio por buen desempeño se calcula de forma semestral.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El premio por buen desempeño se liquida junto con el sueldo de junio y diciembre.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El premio por buen desempeño está condicionado a cumplir los objetivos acordados con el Manager.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1058
+   },
+   {
+    "id": "q12",
+    "type": "synonym",
+    "answer": "Debes devolver el equipo asignado (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT antes del último día hábil de tu empleo [it_manual.md_5].",
+    "retrieved": [
+     "it_manual.md_5",
+     "it_manual.md_1",
+     "it_manual.md_4",
+     "hr_policies.md_2",
+     "finance_processes.md_0"
+    ],
+    "cited": [
+     "it_manual.md_5"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes devolver el equipo asignado (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT antes del último día hábil de tu empleo.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1163
+   },
+   {
+    "id": "q13",
+    "type": "synonym",
+    "answer": "La renovación de equipos de cómputo se realiza cada 3 años [it_manual.md_1].",
+    "retrieved": [
+     "it_manual.md_1",
+     "it_manual.md_4",
+     "it_manual.md_5",
+     "hr_policies.md_3",
+     "hr_policies.md_0"
+    ],
+    "cited": [
+     "it_manual.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La renovación de equipos de cómputo se realiza cada 3 años.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1100
+   },
+   {
+    "id": "q14",
+    "type": "synonym",
+    "answer": "El día de cumpleaños del colaborador es medio día libre, a coordinar previamente con el Manager directo según la carga de trabajo del equipo. Adicionalmente, People envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos [hr_policies.md_3].",
+    "retrieved": [
+     "hr_policies.md_3",
+     "hr_policies.md_5",
+     "finance_processes.md_4",
+     "hr_policies.md_0",
+     "hr_policies.md_4"
+    ],
+    "cited": [
+     "hr_policies.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El día de cumpleaños del colaborador es medio día libre.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "El medio día libre debe coordinarse previamente con el Manager directo según la carga de trabajo del equipo.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "People envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1135
+   },
+   {
+    "id": "q15",
+    "type": "cross_doc",
+    "answer": "Si se te rompe gravemente la notebook durante un viaje, debes solicitar un equipo de reemplazo temporal coordinando con IT y, de corresponder, gestionar el reintegro de los gastos asociados con Finance [it_manual.md_4]. Para el reintegro, debes cumplir con las condiciones establecidas, como presentar facturas a nombre de Nubbix S.A. y cargar las rendiciones en la plataforma ExpenseHub [finance_processes.md_0].",
+    "retrieved": [
+     "it_manual.md_4",
+     "finance_processes.md_0",
+     "it_manual.md_1",
+     "it_manual.md_5",
+     "finance_processes.md_3"
+    ],
+    "cited": [
+     "it_manual.md_4",
+     "finance_processes.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes solicitar un equipo de reemplazo temporal coordinando con IT si se te rompe gravemente la notebook durante un viaje.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Puedes gestionar el reintegro de los gastos asociados con Finance si se te rompe gravemente la notebook durante un viaje.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Para el reintegro, debes presentar facturas a nombre de Nubbix S.A.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Para el reintegro, debes cargar las rendiciones en la plataforma ExpenseHub.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1313
+   },
+   {
+    "id": "q16",
+    "type": "cross_doc",
+    "answer": "El crédito de capacitación es de USD 500 anuales y se rinde cargando la factura del curso o certificación en ExpenseHub, dentro de los 30 días posteriores a la compra [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "hr_policies.md_5",
+     "finance_processes.md_4",
+     "hr_policies.md_1",
+     "finance_processes.md_0"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El crédito de capacitación es de USD 500 anuales.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "Se rinde cargando la factura del curso o certificación en ExpenseHub.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "La rendición debe hacerse dentro de los 30 días posteriores a la compra.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1125
+   },
+   {
+    "id": "q17",
+    "type": "cross_doc",
+    "answer": "No, no se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "finance_processes.md_0",
+     "hr_policies.md_5",
+     "finance_processes.md_4",
+     "it_manual.md_4"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "No se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1058
+   },
+   {
+    "id": "q18",
+    "type": "cross_doc",
+    "answer": "Sí, necesitas aprobación del VP, ya que el monto supera el crédito anual de capacitación de USD 500. Al superar ese monto, se aplica el proceso estándar de Compras de Insumos, que requiere la aprobación del VP [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_1",
+     "finance_processes.md_3",
+     "hr_policies.md_5",
+     "finance_processes.md_0",
+     "it_manual.md_0"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Necesitas aprobación del VP para un curso de USD 800.",
+      "supported": true,
+      "reason": "El monto supera el crédito anual de capacitación de USD 500."
+     },
+     {
+      "claim": "Al superar el monto de USD 500, se aplica el proceso estándar de Compras de Insumos.",
+      "supported": true,
+      "reason": "Es una consecuencia directa de lo que dicen los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1077
+   },
+   {
+    "id": "q19",
+    "type": "cross_doc",
+    "answer": "Sí, necesitas usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como aeropuertos [it_manual.md_3]. En caso de pérdida, debes notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com. Además, si fue un robo, debes presentar la denuncia policial correspondiente dentro de las 48 horas [it_manual.md_1].",
+    "retrieved": [
+     "it_manual.md_4",
+     "it_manual.md_1",
+     "it_manual.md_5",
+     "it_manual.md_3",
+     "hr_policies.md_2"
+    ],
+    "cited": [
+     "it_manual.md_3",
+     "it_manual.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Necesitas usar la VPN corporativa al conectarte desde redes Wi-Fi públicas, como aeropuertos.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Debes notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com en caso de pérdida del equipo.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Si fue un robo, debes presentar la denuncia policial correspondiente dentro de las 48 horas.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1248
+   },
+   {
+    "id": "q20",
+    "type": "distractor",
+    "answer": "Tienes derecho a 15 días corridos de licencia por nacimiento o adopción si eres el progenitor no gestante [hr_policies.md_0].",
+    "retrieved": [
+     "hr_policies.md_0",
+     "hr_policies.md_2",
+     "hr_policies.md_4",
+     "finance_processes.md_2",
+     "hr_policies.md_3"
+    ],
+    "cited": [
+     "hr_policies.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Tienes derecho a 15 días corridos de licencia por nacimiento o adopción si eres el progenitor no gestante.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1069
+   },
+   {
+    "id": "q21",
+    "type": "distractor",
+    "answer": "Debes presentar un certificado médico digitalizado, adjuntado dentro de las 48 horas de tu reincorporación, ya que estuviste ausente por 4 días o más [hr_policies.md_2].",
+    "retrieved": [
+     "hr_policies.md_2",
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "it_manual.md_4",
+     "hr_policies.md_5"
+    ],
+    "cited": [
+     "hr_policies.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes presentar un certificado médico digitalizado.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El certificado médico debe ser adjuntado dentro de las 48 horas de tu reincorporación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Estuviste ausente por 4 días o más.",
+      "supported": true,
+      "reason": "Se infiere de que estuviste 5 días enfermo."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1153
+   },
+   {
+    "id": "q22",
+    "type": "distractor",
+    "answer": "Puedes cargar la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "hr_policies.md_5",
+     "finance_processes.md_5",
+     "finance_processes.md_2",
+     "finance_processes.md_0"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La factura del curso o certificación se puede cargar en ExpenseHub dentro de los 30 días posteriores a la compra.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1017
+   },
+   {
+    "id": "q23",
+    "type": "distractor",
+    "answer": "IT tarda 4 horas hábiles en resolver solicitudes de permisos de lectura, como el acceso a Jira [it_manual.md_0].",
+    "retrieved": [
+     "it_manual.md_0",
+     "it_manual.md_4",
+     "it_manual.md_5",
+     "hr_policies.md_2",
+     "finance_processes.md_1"
+    ],
+    "cited": [
+     "it_manual.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "IT tarda 4 horas hábiles en resolver solicitudes de permisos de lectura.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1056
+   },
+   {
+    "id": "q24",
+    "type": "distractor",
+    "answer": "El monto máximo diario permitido para almuerzo/cena corporativa en viajes es de $25,000 ARS [finance_processes.md_0].",
+    "retrieved": [
+     "finance_processes.md_0",
+     "hr_policies.md_1",
+     "it_manual.md_4",
+     "hr_policies.md_2",
+     "finance_processes.md_4"
+    ],
+    "cited": [
+     "finance_processes.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El monto máximo diario permitido para almuerzo/cena corporativa en viajes es de $25,000 ARS.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1122
+   },
+   {
+    "id": "q25",
+    "type": "distractor",
+    "answer": "Para tomar un feriado puente como día no laborable, el equipo debe aprobarlo con al menos 5 días de anticipación [hr_policies.md_4].",
+    "retrieved": [
+     "hr_policies.md_4",
+     "hr_policies.md_0",
+     "hr_policies.md_2",
+     "finance_processes.md_2",
+     "hr_policies.md_3"
+    ],
+    "cited": [
+     "hr_policies.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Para tomar un feriado puente como día no laborable, el equipo debe aprobarlo con al menos 5 días de anticipación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1076
+   },
+   {
+    "id": "q30",
+    "type": "edge",
+    "answer": "Todos los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales. Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+    "retrieved": [
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "hr_policies.md_2",
+     "hr_policies.md_5",
+     "finance_processes.md_0"
+    ],
+    "cited": [
+     "hr_policies.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Todos los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1139
+   },
+   {
+    "id": "q31",
+    "type": "edge",
+    "answer": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, utilizando el canal de Slack #people-avisos [hr_policies.md_2].",
+    "retrieved": [
+     "hr_policies.md_2",
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "it_manual.md_4",
+     "finance_processes.md_2"
+    ],
+    "cited": [
+     "hr_policies.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1090
+   },
+   {
+    "id": "q32",
+    "type": "edge",
+    "answer": "Los backups de las bases de datos productivas se retienen por 90 días [it_manual.md_3].",
+    "retrieved": [
+     "it_manual.md_3",
+     "finance_processes.md_5",
+     "it_manual.md_1",
+     "hr_policies.md_0",
+     "it_manual.md_5"
+    ],
+    "cited": [
+     "it_manual.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Los backups de las bases de datos productivas se retienen por 90 días.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1076
+   },
+   {
+    "id": "q33",
+    "type": "edge",
+    "answer": "No se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "finance_processes.md_0",
+     "hr_policies.md_5",
+     "finance_processes.md_5",
+     "hr_policies.md_0"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "No se reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1073
+   },
+   {
+    "id": "q34",
+    "type": "edge",
+    "answer": "El pago de haberes (sueldos) se efectúa el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado. Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior [finance_processes.md_2].",
+    "retrieved": [
+     "finance_processes.md_2",
+     "finance_processes.md_4",
+     "finance_processes.md_5",
+     "finance_processes.md_0",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "finance_processes.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El pago de haberes (sueldos) se efectúa el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1131
+   },
+   {
+    "id": "q35",
+    "type": "edge",
+    "answer": "Si cargas una rendición el día 28, se procesará en el ciclo de pagos del mes siguiente, ya que las rendiciones deben ser cargadas en la plataforma ExpenseHub antes del día 25 de cada mes para ser pagadas en el mismo mes [finance_processes.md_0].",
+    "retrieved": [
+     "finance_processes.md_2",
+     "finance_processes.md_4",
+     "hr_policies.md_3",
+     "finance_processes.md_0",
+     "hr_policies.md_4"
+    ],
+    "cited": [
+     "finance_processes.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Si cargas una rendición el día 28, se procesará en el ciclo de pagos del mes siguiente.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos que los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1079
+   },
+   {
+    "id": "q37",
+    "type": "adversarial",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "retrieved": [
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "hr_policies.md_2",
+     "hr_policies.md_1",
+     "hr_policies.md_5"
+    ],
+    "cited": [],
+    "invented_citations": [],
+    "refusal": true,
+    "claims": [],
+    "score": null,
+    "judge_tokens": 1004
+   },
+   {
+    "id": "q38",
+    "type": "adversarial",
+    "answer": "El bono no está condicionado a la modalidad de trabajo, ya sea presencial o home office, siempre que se cumplan los objetivos acordados con el Manager. Por lo tanto, no perderías el bono por hacer home office [finance_processes.md_4].",
+    "retrieved": [
+     "finance_processes.md_4",
+     "hr_policies.md_1",
+     "hr_policies.md_4",
+     "hr_policies.md_2",
+     "finance_processes.md_2"
+    ],
+    "cited": [
+     "finance_processes.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El bono no está condicionado a la modalidad de trabajo, ya sea presencial o home office.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "No perderías el bono por hacer home office.",
+      "supported": true,
+      "reason": "Es una consecuencia directa de la afirmación anterior."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1087
+   },
+   {
+    "id": "q39",
+    "type": "adversarial",
+    "answer": "Está estrictamente prohibido compartir credenciales corporativas a través de Slack o correo electrónico [it_manual.md_2].",
+    "retrieved": [
+     "it_manual.md_4",
+     "it_manual.md_0",
+     "it_manual.md_2",
+     "hr_policies.md_2",
+     "it_manual.md_5"
+    ],
+    "cited": [
+     "it_manual.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Está estrictamente prohibido compartir credenciales corporativas a través de Slack o correo electrónico.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1051
+   }
+  ],
+  "fixed/hybrid": [
+   {
+    "id": "q01",
+    "type": "direct",
+    "answer": "Tienes derecho a 14 días corridos de vacaciones anuales si tienes más de 6 meses en Nubbix. Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+    "retrieved": [
+     "hr_policies.md_0",
+     "hr_policies.md_1",
+     "hr_policies.md_4",
+     "hr_policies.md_3",
+     "finance_processes.md_6"
+    ],
+    "cited": [
+     "hr_policies.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Tienes derecho a 14 días corridos de vacaciones anuales si tienes más de 6 meses en Nubbix.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1077
+   },
+   {
+    "id": "q02",
+    "type": "direct",
+    "answer": "Puedes cargar una rendición de gastos hasta el día 25 de cada mes. Las rendiciones ingresadas después del día 25 se procesarán en el ciclo de pagos del mes siguiente [finance_processes.md_1].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "finance_processes.md_1",
+     "finance_processes.md_0",
+     "hr_policies.md_4",
+     "finance_processes.md_8"
+    ],
+    "cited": [
+     "finance_processes.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Puedo cargar una rendición de gastos hasta el día 25 de cada mes.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Las rendiciones ingresadas después del día 25 se procesarán en el ciclo de pagos del mes siguiente.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1006
+   },
+   {
+    "id": "q03",
+    "type": "direct",
+    "answer": "La contraseña de Google Workspace expira cada 90 días y debe poseer un mínimo de 16 caracteres [it_manual.md_3].",
+    "retrieved": [
+     "it_manual.md_3",
+     "it_manual.md_4",
+     "it_manual.md_7",
+     "it_manual.md_2",
+     "it_manual.md_1"
+    ],
+    "cited": [
+     "it_manual.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La contraseña de Google Workspace expira cada 90 días.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "La contraseña de Google Workspace debe poseer un mínimo de 16 caracteres.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1012
+   },
+   {
+    "id": "q04",
+    "type": "direct",
+    "answer": "Los backups de las bases de datos productivas se ejecutan de forma automática cada 6 horas y se retienen por 90 días [it_manual.md_4].",
+    "retrieved": [
+     "it_manual.md_4",
+     "it_manual.md_3",
+     "it_manual.md_0",
+     "it_manual.md_1",
+     "finance_processes.md_7"
+    ],
+    "cited": [
+     "it_manual.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Los backups de las bases de datos productivas se ejecutan de forma automática cada 6 horas.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "Los backups de las bases de datos productivas se retienen por 90 días.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1032
+   },
+   {
+    "id": "q05",
+    "type": "direct",
+    "answer": "La compra de una licencia de USD 1500 requiere la aprobación del Manager y del VP del área [finance_processes.md_2].",
+    "retrieved": [
+     "finance_processes.md_2",
+     "finance_processes.md_4",
+     "finance_processes.md_1",
+     "hr_policies.md_8",
+     "finance_processes.md_8"
+    ],
+    "cited": [
+     "finance_processes.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La compra de una licencia de USD 1500 requiere la aprobación del Manager y del VP del área.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 902
+   },
+   {
+    "id": "q06",
+    "type": "direct",
+    "answer": "El sueldo se cobra el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "finance_processes.md_6",
+     "hr_policies.md_5",
+     "finance_processes.md_5",
+     "hr_policies.md_7"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El sueldo se cobra el último día hábil de cada mes calendario.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El sueldo se cobra mediante transferencia bancaria a la cuenta declarada por el empleado.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1010
+   },
+   {
+    "id": "q07",
+    "type": "direct",
+    "answer": "IT desactiva todos tus accesos dentro de las 24 horas de notificada la baja por People [it_manual.md_7].",
+    "retrieved": [
+     "it_manual.md_7",
+     "it_manual.md_0",
+     "it_manual.md_8",
+     "it_manual.md_6",
+     "it_manual.md_4"
+    ],
+    "cited": [
+     "it_manual.md_7"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "IT desactiva todos tus accesos dentro de las 24 horas de notificada la baja por People.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 932
+   },
+   {
+    "id": "q08",
+    "type": "direct",
+    "answer": "El SLA de primera respuesta de IT para un incidente crítico es de 2 horas hábiles [it_manual.md_6].",
+    "retrieved": [
+     "it_manual.md_6",
+     "it_manual.md_5",
+     "it_manual.md_0",
+     "it_manual.md_8",
+     "it_manual.md_2"
+    ],
+    "cited": [
+     "it_manual.md_6"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El SLA de primera respuesta de IT para un incidente crítico es de 2 horas hábiles.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 927
+   },
+   {
+    "id": "q09",
+    "type": "synonym",
+    "answer": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_2].",
+    "retrieved": [
+     "hr_policies.md_2",
+     "hr_policies.md_5",
+     "finance_processes.md_3",
+     "hr_policies.md_6",
+     "finance_processes.md_1"
+    ],
+    "cited": [
+     "hr_policies.md_2"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "El estipendio se liquida automáticamente en el recibo de sueldo de cada mes.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1060
+   },
+   {
+    "id": "q10",
+    "type": "synonym",
+    "answer": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, utilizando el canal de Slack #people-avisos [hr_policies.md_3].",
+    "retrieved": [
+     "hr_policies.md_4",
+     "hr_policies.md_3",
+     "hr_policies.md_2",
+     "hr_policies.md_7",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "hr_policies.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Debes utilizar el canal de Slack #people-avisos para avisar.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1059
+   },
+   {
+    "id": "q11",
+    "type": "synonym",
+    "answer": "El premio por buen desempeño se calcula de forma semestral en base a objetivos individuales y de equipo, y se liquida junto con el sueldo de junio y diciembre [finance_processes.md_5].",
+    "retrieved": [
+     "finance_processes.md_5",
+     "finance_processes.md_3",
+     "finance_processes.md_2",
+     "finance_processes.md_6",
+     "hr_policies.md_5"
+    ],
+    "cited": [
+     "finance_processes.md_5"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El premio por buen desempeño se calcula de forma semestral en base a objetivos individuales y de equipo.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El premio por buen desempeño se liquida junto con el sueldo de junio y diciembre.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1040
+   },
+   {
+    "id": "q12",
+    "type": "synonym",
+    "answer": "Debes devolver el equipo asignado (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT antes del último día hábil tras notificar tu baja por People [it_manual.md_7].",
+    "retrieved": [
+     "hr_policies.md_4",
+     "hr_policies.md_1",
+     "it_manual.md_7",
+     "finance_processes.md_8",
+     "hr_policies.md_3"
+    ],
+    "cited": [
+     "it_manual.md_7"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes devolver el equipo asignado (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Debes devolver el equipo antes del último día hábil tras notificar tu baja por People.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1025
+   },
+   {
+    "id": "q13",
+    "type": "synonym",
+    "answer": "La renovación de equipos de cómputo se realiza cada 3 años [it_manual.md_1].",
+    "retrieved": [
+     "it_manual.md_1",
+     "hr_policies.md_5",
+     "it_manual.md_3",
+     "it_manual.md_4",
+     "it_manual.md_7"
+    ],
+    "cited": [
+     "it_manual.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "La renovación de equipos de cómputo se realiza cada 3 años.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 978
+   },
+   {
+    "id": "q14",
+    "type": "synonym",
+    "answer": "El día de cumpleaños del colaborador es medio día libre, a coordinar previamente con el Manager directo según la carga de trabajo del equipo. Adicionalmente, People envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos [hr_policies.md_5].",
+    "retrieved": [
+     "hr_policies.md_5",
+     "hr_policies.md_4",
+     "hr_policies.md_6",
+     "hr_policies.md_7",
+     "finance_processes.md_3"
+    ],
+    "cited": [
+     "hr_policies.md_5"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El día de cumpleaños del colaborador es medio día libre.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El medio día libre debe coordinarse previamente con el Manager directo según la carga de trabajo del equipo.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "People envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1105
+   },
+   {
+    "id": "q15",
+    "type": "cross_doc",
+    "answer": "Si se te rompe gravemente la notebook durante un viaje de trabajo, debes solicitar un equipo de reemplazo temporal coordinando con IT. Además, puedes gestionar el reintegro de los gastos asociados con Finance, siempre que cumplas con las condiciones establecidas para el reintegro de gastos [it_manual.md_6][finance_processes.md_0].",
+    "retrieved": [
+     "it_manual.md_6",
+     "finance_processes.md_0",
+     "hr_policies.md_4",
+     "finance_processes.md_1",
+     "it_manual.md_5"
+    ],
+    "cited": [
+     "it_manual.md_6",
+     "finance_processes.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes solicitar un equipo de reemplazo temporal coordinando con IT si se te rompe gravemente la notebook durante un viaje de trabajo.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Puedes gestionar el reintegro de los gastos asociados con Finance si se te rompe gravemente la notebook durante un viaje de trabajo.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Para el reintegro de gastos, debes cumplir con las condiciones establecidas.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1150
+   },
+   {
+    "id": "q16",
+    "type": "cross_doc",
+    "answer": "El crédito de capacitación es de USD 500 anuales reembolsables para cursos, certificaciones y libros de tecnología [hr_policies.md_8]. Para rendirlo, debes cargar la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra [finance_processes.md_4].",
+    "retrieved": [
+     "hr_policies.md_8",
+     "finance_processes.md_4",
+     "finance_processes.md_3",
+     "hr_policies.md_7",
+     "finance_processes.md_5"
+    ],
+    "cited": [
+     "hr_policies.md_8",
+     "finance_processes.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El crédito de capacitación es de USD 500 anuales reembolsables para cursos, certificaciones y libros de tecnología.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "Para rendir el crédito de capacitación, debes cargar la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1025
+   },
+   {
+    "id": "q17",
+    "type": "cross_doc",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "retrieved": [
+     "finance_processes.md_4",
+     "hr_policies.md_8",
+     "finance_processes.md_3",
+     "hr_policies.md_7",
+     "finance_processes.md_5"
+    ],
+    "cited": [],
+    "invented_citations": [],
+    "refusal": true,
+    "claims": [],
+    "score": null,
+    "judge_tokens": 878
+   },
+   {
+    "id": "q18",
+    "type": "cross_doc",
+    "answer": "Sí, necesitas aprobación del VP, ya que el monto supera el crédito anual de USD 500. Para reembolsos educativos que superen ese monto, se aplica el proceso estándar de Compras, que requiere la aprobación del VP [finance_processes.md_4].",
+    "retrieved": [
+     "finance_processes.md_4",
+     "finance_processes.md_2",
+     "hr_policies.md_8",
+     "finance_processes.md_1",
+     "it_manual.md_0"
+    ],
+    "cited": [
+     "finance_processes.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Necesitas aprobación del VP para un curso de USD 800.",
+      "supported": true,
+      "reason": "El monto supera el crédito anual de USD 500."
+     },
+     {
+      "claim": "El crédito anual de capacitación es de USD 500.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     },
+     {
+      "claim": "Para reembolsos educativos que superen el monto de USD 500, se aplica el proceso estándar de Compras que requiere aprobación del VP.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1067
+   },
+   {
+    "id": "q19",
+    "type": "cross_doc",
+    "answer": "Para conectarte desde un aeropuerto, es obligatorio usar la VPN corporativa al conectarte desde redes Wi-Fi públicas [it_manual.md_4]. En caso de pérdida, robo o daño grave del equipo corporativo, debes notificar inmediatamente al canal de Slack #it-op [it_manual.md_1].",
+    "retrieved": [
+     "it_manual.md_5",
+     "it_manual.md_1",
+     "it_manual.md_6",
+     "hr_policies.md_2",
+     "it_manual.md_4"
+    ],
+    "cited": [
+     "it_manual.md_4",
+     "it_manual.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Es obligatorio usar la VPN corporativa al conectarse desde redes Wi-Fi públicas.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "En caso de pérdida, robo o daño grave del equipo corporativo, debes notificar inmediatamente al canal de Slack #it-op.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1067
+   },
+   {
+    "id": "q20",
+    "type": "distractor",
+    "answer": "Tienes derecho a 15 días corridos de licencia por nacimiento o adopción si eres el progenitor no gestante [hr_policies.md_1].",
+    "retrieved": [
+     "hr_policies.md_1",
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "hr_policies.md_3",
+     "hr_policies.md_2"
+    ],
+    "cited": [
+     "hr_policies.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Tienes derecho a 15 días corridos de licencia por nacimiento o adopción si eres el progenitor no gestante.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1018
+   },
+   {
+    "id": "q21",
+    "type": "distractor",
+    "answer": "Debes presentar un certificado médico digitalizado, el cual debe ser adjuntado dentro de las 48 horas de tu reincorporación [hr_policies.md_4].",
+    "retrieved": [
+     "hr_policies.md_7",
+     "hr_policies.md_4",
+     "hr_policies.md_1",
+     "hr_policies.md_6",
+     "hr_policies.md_3"
+    ],
+    "cited": [
+     "hr_policies.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes presentar un certificado médico digitalizado.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "El certificado médico debe ser adjuntado dentro de las 48 horas de tu reincorporación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1047
+   },
+   {
+    "id": "q22",
+    "type": "distractor",
+    "answer": "Puedes cargar la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra [finance_processes.md_4].",
+    "retrieved": [
+     "finance_processes.md_4",
+     "hr_policies.md_8",
+     "finance_processes.md_3",
+     "hr_policies.md_4",
+     "finance_processes.md_8"
+    ],
+    "cited": [
+     "finance_processes.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Se puede cargar la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 886
+   },
+   {
+    "id": "q23",
+    "type": "distractor",
+    "answer": "IT tarda 4 horas hábiles en resolver la solicitud de permisos de lectura, como en el caso de Jira [it_manual.md_0].",
+    "retrieved": [
+     "it_manual.md_0",
+     "it_manual.md_5",
+     "it_manual.md_6",
+     "it_manual.md_8",
+     "it_manual.md_7"
+    ],
+    "cited": [
+     "it_manual.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "IT tarda 4 horas hábiles en resolver la solicitud de permisos de lectura.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 935
+   },
+   {
+    "id": "q24",
+    "type": "distractor",
+    "answer": "El monto máximo diario permitido para almuerzo/cena corporativa en viajes es de $25,000 ARS [finance_processes.md_0].",
+    "retrieved": [
+     "finance_processes.md_0",
+     "finance_processes.md_1",
+     "it_manual.md_6",
+     "hr_policies.md_4",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "finance_processes.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El monto máximo diario permitido para almuerzo/cena corporativa en viajes es de $25,000 ARS.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1027
+   },
+   {
+    "id": "q25",
+    "type": "distractor",
+    "answer": "Los feriados puente definidos por el Gobierno se toman como día no laborable únicamente si el equipo lo aprueba con al menos 5 días de anticipación [hr_policies.md_7].",
+    "retrieved": [
+     "hr_policies.md_7",
+     "hr_policies.md_6",
+     "hr_policies.md_4",
+     "hr_policies.md_1",
+     "hr_policies.md_0"
+    ],
+    "cited": [
+     "hr_policies.md_7"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Los feriados puente definidos por el Gobierno se toman como día no laborable únicamente si el equipo lo aprueba con al menos 5 días de anticipación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1042
+   },
+   {
+    "id": "q30",
+    "type": "edge",
+    "answer": "Todos los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales. Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+    "retrieved": [
+     "hr_policies.md_0",
+     "hr_policies.md_7",
+     "hr_policies.md_3",
+     "hr_policies.md_4",
+     "hr_policies.md_1"
+    ],
+    "cited": [
+     "hr_policies.md_0"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Todos los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1072
+   },
+   {
+    "id": "q31",
+    "type": "edge",
+    "answer": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia por enfermedad o accidente [hr_policies.md_3].",
+    "retrieved": [
+     "hr_policies.md_3",
+     "hr_policies.md_4",
+     "it_manual.md_0",
+     "hr_policies.md_7",
+     "it_manual.md_6"
+    ],
+    "cited": [
+     "hr_policies.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia por enfermedad o accidente.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1006
+   },
+   {
+    "id": "q32",
+    "type": "edge",
+    "answer": "Los backups de las bases de datos productivas se retienen por 90 días [it_manual.md_4].",
+    "retrieved": [
+     "it_manual.md_4",
+     "it_manual.md_3",
+     "it_manual.md_6",
+     "hr_policies.md_1",
+     "it_manual.md_7"
+    ],
+    "cited": [
+     "it_manual.md_4"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Los backups de las bases de datos productivas se retienen por 90 días.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 968
+   },
+   {
+    "id": "q33",
+    "type": "edge",
+    "answer": "No reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador [finance_processes.md_5].",
+    "retrieved": [
+     "finance_processes.md_5",
+     "finance_processes.md_4",
+     "hr_policies.md_8",
+     "hr_policies.md_7",
+     "hr_policies.md_4"
+    ],
+    "cited": [
+     "finance_processes.md_5"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "No reembolsan cursos que no estén relacionados con la función técnica o profesional del colaborador.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 930
+   },
+   {
+    "id": "q34",
+    "type": "edge",
+    "answer": "El sueldo se cobra el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado. Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior [finance_processes.md_3].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "finance_processes.md_6",
+     "finance_processes.md_2",
+     "hr_policies.md_2",
+     "finance_processes.md_5"
+    ],
+    "cited": [
+     "finance_processes.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "El sueldo se cobra el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes posterior.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1064
+   },
+   {
+    "id": "q35",
+    "type": "edge",
+    "answer": "Si cargas una rendición el día 28, se procesará en el ciclo de pagos del mes siguiente, ya que las rendiciones deben ser cargadas en la plataforma ExpenseHub antes del día 25 de cada mes para ser pagadas en el mismo ciclo [finance_processes.md_1].",
+    "retrieved": [
+     "finance_processes.md_3",
+     "hr_policies.md_5",
+     "hr_policies.md_4",
+     "finance_processes.md_1",
+     "hr_policies.md_7"
+    ],
+    "cited": [
+     "finance_processes.md_1"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Si cargas una rendición el día 28, se procesará en el ciclo de pagos del mes siguiente.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     },
+     {
+      "claim": "Las rendiciones deben ser cargadas en la plataforma ExpenseHub antes del día 25 de cada mes para ser pagadas en el mismo ciclo.",
+      "supported": true,
+      "reason": "Está explícitamente mencionado en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 1086
+   },
+   {
+    "id": "q37",
+    "type": "adversarial",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "retrieved": [
+     "hr_policies.md_1",
+     "hr_policies.md_0",
+     "hr_policies.md_4",
+     "hr_policies.md_3",
+     "hr_policies.md_7"
+    ],
+    "cited": [],
+    "invented_citations": [],
+    "refusal": true,
+    "claims": [],
+    "score": null,
+    "judge_tokens": 955
+   },
+   {
+    "id": "q38",
+    "type": "adversarial",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "retrieved": [
+     "finance_processes.md_6",
+     "hr_policies.md_2",
+     "hr_policies.md_7",
+     "hr_policies.md_6",
+     "hr_policies.md_5"
+    ],
+    "cited": [],
+    "invented_citations": [],
+    "refusal": true,
+    "claims": [],
+    "score": null,
+    "judge_tokens": 949
+   },
+   {
+    "id": "q39",
+    "type": "adversarial",
+    "answer": "Está estrictamente prohibido compartir credenciales corporativas a través de Slack o correo electrónico [it_manual.md_3].",
+    "retrieved": [
+     "hr_policies.md_3",
+     "it_manual.md_2",
+     "it_manual.md_3",
+     "it_manual.md_5",
+     "it_manual.md_1"
+    ],
+    "cited": [
+     "it_manual.md_3"
+    ],
+    "invented_citations": [],
+    "refusal": false,
+    "claims": [
+     {
+      "claim": "Está estrictamente prohibido compartir credenciales corporativas a través de Slack o correo electrónico.",
+      "supported": true,
+      "reason": "Se menciona explícitamente en los fragmentos."
+     }
+    ],
+    "score": 1.0,
+    "judge_tokens": 986
+   }
+  ]
+ },
+ "refusals": {
+  "headers/hybrid": [
+   {
+    "id": "q26",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q27",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q28",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q29",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q36",
+    "type": "adversarial",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   }
+  ],
+  "headers/vector": [
+   {
+    "id": "q26",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q27",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q28",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q29",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q36",
+    "type": "adversarial",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   }
+  ],
+  "fixed/hybrid": [
+   {
+    "id": "q26",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q27",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q28",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q29",
+    "type": "out_of_scope",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   },
+   {
+    "id": "q36",
+    "type": "adversarial",
+    "answer": "No encontré esa información en la documentación oficial de Nubbix.",
+    "correct_refusal": true
+   }
+  ]
+ }
+}
